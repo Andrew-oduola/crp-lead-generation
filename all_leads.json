@@ -1,0 +1,67 @@
+[
+    {
+        "full_name": "Taste America Restaurant Group",
+        "email": "",
+        "title": "",
+        "company_name": "Taste America Restaurant Group",
+        "company_size": "50",
+        "website": "http://catch35.com/",
+        "phone": "+1 312-644-9100",
+        "contacts": [
+            {
+                "email": "sberngard@tasteamerica.net",
+                "full_name": "Samuel Berngard",
+                "title": "ceo",
+                "phones": []
+            },
+            {
+                "email": "jhastings@tasteamerica.net",
+                "full_name": "Jean Hastings",
+                "title": "event consultant",
+                "phones": []
+            },
+            {
+                "email": "blecompte@tasteamerica.net",
+                "full_name": "Bill Lecompte",
+                "title": "partner",
+                "phones": []
+            },
+            {
+                "email": "jobro1@prodigy.net",
+                "full_name": "John Bruning",
+                "title": "trainer",
+                "phones": []
+            },
+            {
+                "email": "sringyte@buffalowildwings.com",
+                "full_name": "Sandra Ringyte",
+                "title": "general manager",
+                "phones": []
+            },
+            {
+                "email": "southport@chicagosound.com",
+                "full_name": "Sam Berngard",
+                "title": "site manager",
+                "phones": []
+            },
+            {
+                "email": "mphilip@tasteamerica.net",
+                "full_name": "",
+                "title": "",
+                "phones": []
+            },
+            {
+                "email": "naperville@catch35.com",
+                "full_name": "",
+                "title": "",
+                "phones": []
+            }
+        ],
+        "address": "1 N LaSalle St, Chicago, IL 60602",
+        "city": "Chicago",
+        "state": "Illinois",
+        "zip_code": "60602",
+        "source": "OutscraperGoogleMapsScraper",
+        "source_url": "https://www.google.com/maps/place/Taste+America+Restaurant+Group/@41.8823113,-87.6320215,14z/data=!4m8!1m2!2m1!1sTaste+America+Restaurant+Group!3m4!1s0x880e2ca97c123f17:0x45cfb7a6cc5462be!8m2!3d41.8823113!4d-87.6320215"
+    }
+]

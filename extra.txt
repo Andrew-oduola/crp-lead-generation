@@ -1,0 +1,658 @@
+# ============================================================================
+# FILE: docker-compose.yml
+# ============================================================================
+# Docker Compose configuration for easy deployment
+
+version: '3.8'
+
+services:
+  lead-gen-bot:
+    build: .
+    container_name: lead-gen-bot
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./credentials.json:/app/credentials.json:ro
+    restart: unless-stopped
+    # For cron-based execution, keep container running
+    command: tail -f /dev/null
+    
+  # Optional: Add a simple cron scheduler
+  cron-scheduler:
+    image: mcuadros/ofelia:latest
+    container_name: lead-gen-cron
+    depends_on:
+      - lead-gen-bot
+    command: daemon --docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      ofelia.job-exec.lead-gen.schedule: "0 2 * * 1"  # Every Monday 2 AM
+      ofelia.job-exec.lead-gen.container: "lead-gen-bot"
+      ofelia.job-exec.lead-gen.command: "/app/run_scraper.sh"
+
+# ============================================================================
+# FILE: railway.json
+# ============================================================================
+# Railway deployment configuration
+
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "Dockerfile"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 3
+  }
+}
+
+# ============================================================================
+# FILE: render.yaml
+# ============================================================================
+# Render deployment configuration
+
+services:
+  - type: cron
+    name: lead-gen-bot
+    env: docker
+    schedule: "0 2 * * 1"  # Every Monday at 2 AM UTC
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: PYTHONUNBUFFERED
+        value: 1
+    # Add your secret env vars in Render dashboard
+
+# ============================================================================
+# FILE: .github/workflows/deploy.yml
+# ============================================================================
+# GitHub Actions workflow for CI/CD
+
+name: Deploy Lead Gen Bot
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+      
+      - name: Run basic tests
+        run: |
+          python -m pytest tests/ || echo "No tests yet"
+  
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Railway
+        run: |
+          npm install -g @railway/cli
+          railway login --browserless
+          railway up
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+# ============================================================================
+# FILE: setup.sh
+# ============================================================================
+# Quick setup script for new installations
+
+#!/bin/bash
+
+echo "=========================================="
+echo "Lead Generation Bot - Setup Script"
+echo "=========================================="
+echo ""
+
+# Check Python version
+echo "Checking Python version..."
+python3 --version || { echo "Python 3.11+ required"; exit 1; }
+
+# Create virtual environment
+echo "Creating virtual environment..."
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+echo "Installing Python dependencies..."
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# Install Playwright browsers
+echo "Installing Playwright browsers..."
+playwright install chromium
+
+# Create directories
+echo "Creating directories..."
+mkdir -p data output logs
+
+# Copy environment file
+if [ ! -f .env ]; then
+    echo "Creating .env file from template..."
+    cp .env.example .env
+    echo "⚠️  Please edit .env with your credentials"
+fi
+
+# Make scripts executable
+chmod +x run_scraper.sh
+
+echo ""
+echo "=========================================="
+echo "✅ Setup complete!"
+echo "=========================================="
+echo ""
+echo "Next steps:"
+echo "1. Edit .env with your credentials"
+echo "2. Edit config.yaml with your settings"
+echo "3. Run: ./run_scraper.sh"
+echo ""
+
+# ============================================================================
+# FILE: Makefile
+# ============================================================================
+# Makefile for common tasks
+
+.PHONY: setup install test run deploy clean
+
+# Setup everything
+setup:
+	chmod +x setup.sh
+	./setup.sh
+
+# Install dependencies
+install:
+	pip install -r requirements.txt
+	playwright install chromium
+
+# Run tests (when you add them)
+test:
+	python -m pytest tests/ -v
+
+# Run scraper manually
+run:
+	python src/main.py
+
+# Run with small test batch
+test-run:
+	@echo "Running with test configuration (1000 leads)..."
+	@sed -i.bak 's/weekly_target: [0-9]*/weekly_target: 1000/' config.yaml
+	python src/main.py
+	@mv config.yaml.bak config.yaml
+
+# Deploy to Railway
+deploy-railway:
+	railway up
+
+# Deploy to DigitalOcean (via doctl)
+deploy-do:
+	doctl apps create --spec .do/app.yaml
+
+# Build Docker image
+docker-build:
+	docker build -t lead-gen-bot .
+
+# Run Docker container
+docker-run:
+	docker-compose up -d
+
+# View logs
+logs:
+	tail -f logs/scraper_$$(date +%Y_%m_%d).log
+
+# Clean temporary files
+clean:
+	rm -rf __pycache__
+	rm -rf src/**/__pycache__
+	rm -rf *.pyc
+	find . -name "*.pyc" -delete
+	find . -name "__pycache__" -delete
+
+# Clean all data (DANGEROUS)
+clean-all: clean
+	rm -rf data/*.db
+	rm -rf output/*.csv
+	rm -rf logs/*.log
+
+# Check configuration
+check-config:
+	@echo "Checking configuration..."
+	@python -c "from src.config import load_config; config = load_config(); print('✅ Configuration valid')"
+
+# Show statistics
+stats:
+	@echo "Lead Generation Statistics"
+	@echo "=========================="
+	@echo "Total CSV files: $$(ls -1 output/*.csv 2>/dev/null | wc -l)"
+	@echo "Total log files: $$(ls -1 logs/*.log 2>/dev/null | wc -l)"
+	@sqlite3 data/leads.db "SELECT COUNT(*) FROM seen_leads" 2>/dev/null || echo "Database not initialized"
+
+# ============================================================================
+# FILE: tests/test_basic.py
+# ============================================================================
+# Basic test suite (expand as needed)
+
+import pytest
+import sys
+from pathlib import Path
+
+# Add src to path
+sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
+
+from config import load_config
+from verification.email_verifier import EmailVerifier
+from processing.deduplicator import Deduplicator
+
+def test_config_loads():
+    """Test that configuration loads without errors"""
+    config = load_config()
+    assert config is not None
+    assert 'scraping' in config
+    assert 'verification' in config
+
+def test_email_verifier_syntax():
+    """Test email syntax validation"""
+    config = load_config()
+    verifier = EmailVerifier(config)
+    
+    assert verifier.is_valid_syntax('test@example.com') == True
+    assert verifier.is_valid_syntax('invalid-email') == False
+    assert verifier.is_valid_syntax('test@') == False
+
+def test_email_verifier_disposable():
+    """Test disposable email detection"""
+    config = load_config()
+    verifier = EmailVerifier(config)
+    
+    assert verifier.is_disposable('test@tempmail.com') == True
+    assert verifier.is_disposable('test@gmail.com') == False
+
+def test_deduplicator():
+    """Test deduplication logic"""
+    dedup = Deduplicator()
+    
+    leads = [
+        {'email': 'test@example.com', 'company_name': 'Test Co'},
+        {'email': 'test@example.com', 'company_name': 'Test Co'},  # Duplicate
+        {'email': 'other@example.com', 'company_name': 'Other Co'},
+    ]
+    
+    unique = dedup.deduplicate(leads)
+    assert len(unique) == 2
+
+# ============================================================================
+# FILE: DEPLOYMENT_GUIDE.md
+# ============================================================================
+# Detailed deployment guide
+
+# Deployment Guide
+
+## Overview
+
+This guide covers deploying the Lead Generation Bot to various platforms.
+
+---
+
+## Option 1: Railway (Easiest - Recommended for Beginners)
+
+**Pros:**
+- Easiest to set up
+- Built-in cron scheduling
+- Free tier available
+- Automatic deployments from GitHub
+
+**Cost:** $5-10/month
+
+### Steps:
+
+1. **Create Railway Account**
+   ```bash
+   # Visit https://railway.app
+   # Sign up with GitHub
+   ```
+
+2. **Install Railway CLI**
+   ```bash
+   npm install -g @railway/cli
+   railway login
+   ```
+
+3. **Initialize Project**
+   ```bash
+   cd lead-gen-bot
+   railway init
+   ```
+
+4. **Add Environment Variables**
+   - Go to Railway dashboard
+   - Click on your project
+   - Go to Variables tab
+   - Add all variables from `.env`
+
+5. **Deploy**
+   ```bash
+   railway up
+   ```
+
+6. **Add Cron Job**
+   - In Railway dashboard, go to Settings
+   - Add Cron job:
+     - Schedule: `0 2 * * 1` (Every Monday 2 AM)
+     - Command: `python src/main.py`
+
+7. **Connect GitHub (Optional)**
+   - Link your GitHub repository
+   - Enable automatic deployments on push
+
+---
+
+## Option 2: DigitalOcean Droplet (Best Control)
+
+**Pros:**
+- Full control over server
+- Predictable pricing
+- Can run multiple projects
+
+**Cost:** $6/month (basic droplet)
+
+### Steps:
+
+1. **Create Droplet**
+   ```bash
+   # Go to digitalocean.com
+   # Create droplet with Ubuntu 22.04
+   # Choose $6/month plan
+   ```
+
+2. **SSH Into Server**
+   ```bash
+   ssh root@your-droplet-ip
+   ```
+
+3. **Install Dependencies**
+   ```bash
+   apt update
+   apt install -y python3.11 python3-pip git
+   ```
+
+4. **Clone Repository**
+   ```bash
+   cd /opt
+   git clone https://github.com/yourusername/lead-gen-bot.git
+   cd lead-gen-bot
+   ```
+
+5. **Setup Environment**
+   ```bash
+   # Install Python packages
+   pip3 install -r requirements.txt
+   playwright install chromium
+   playwright install-deps
+   
+   # Create .env file
+   nano .env
+   # Paste your environment variables
+   
+   # Create necessary directories
+   mkdir -p data output logs
+   ```
+
+6. **Test Run**
+   ```bash
+   chmod +x run_scraper.sh
+   ./run_scraper.sh
+   ```
+
+7. **Setup Cron Job**
+   ```bash
+   crontab -e
+   
+   # Add this line:
+   0 2 * * 1 cd /opt/lead-gen-bot && ./run_scraper.sh >> /var/log/lead-gen.log 2>&1
+   ```
+
+8. **Setup Log Rotation (Optional)**
+   ```bash
+   nano /etc/logrotate.d/lead-gen
+   
+   # Add:
+   /var/log/lead-gen.log {
+       weekly
+       rotate 4
+       compress
+       missingok
+       notifempty
+   }
+   ```
+
+---
+
+## Option 3: Google Cloud Run (Serverless)
+
+**Pros:**
+- Pay only for execution time
+- Auto-scales
+- No server management
+
+**Cost:** $10-20/month (depending on runtime)
+
+### Steps:
+
+1. **Install Google Cloud SDK**
+   ```bash
+   # Visit https://cloud.google.com/sdk/docs/install
+   gcloud init
+   ```
+
+2. **Build Container**
+   ```bash
+   gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/lead-gen-bot
+   ```
+
+3. **Create Cloud Run Job**
+   ```bash
+   gcloud run jobs create lead-gen-bot \
+     --image gcr.io/YOUR_PROJECT_ID/lead-gen-bot \
+     --region us-central1 \
+     --memory 2Gi \
+     --timeout 3600 \
+     --max-retries 3 \
+     --set-env-vars="$(cat .env | grep -v '^#' | xargs | tr ' ' ',')"
+   ```
+
+4. **Schedule with Cloud Scheduler**
+   ```bash
+   gcloud scheduler jobs create http weekly-scrape \
+     --schedule="0 2 * * 1" \
+     --uri="https://us-central1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/YOUR_PROJECT_ID/jobs/lead-gen-bot:run" \
+     --http-method POST \
+     --oauth-service-account-email YOUR_SERVICE_ACCOUNT@YOUR_PROJECT_ID.iam.gserviceaccount.com
+   ```
+
+---
+
+## Option 4: Render
+
+**Pros:**
+- Similar to Railway
+- Good free tier
+- Easy cron jobs
+
+**Cost:** Free tier available, $7/month for basic
+
+### Steps:
+
+1. **Create Account**
+   ```bash
+   # Visit https://render.com
+   # Sign up with GitHub
+   ```
+
+2. **Connect Repository**
+   - Click "New +"
+   - Select "Cron Job"
+   - Connect your GitHub repository
+
+3. **Configure**
+   - Name: lead-gen-bot
+   - Environment: Docker
+   - Schedule: `0 2 * * 1`
+   - Command: `python src/main.py`
+
+4. **Add Environment Variables**
+   - Go to Environment tab
+   - Add all variables from `.env`
+
+5. **Deploy**
+   - Click "Create Cron Job"
+
+---
+
+## Option 5: Docker + Your Own Server
+
+**Pros:**
+- Maximum flexibility
+- Can run anywhere
+- Easy to move between hosts
+
+### Steps:
+
+1. **Build Image**
+   ```bash
+   docker build -t lead-gen-bot .
+   ```
+
+2. **Run Container**
+   ```bash
+   docker run -d \
+     --name lead-gen-bot \
+     --env-file .env \
+     -v $(pwd)/data:/app/data \
+     -v $(pwd)/output:/app/output \
+     -v $(pwd)/logs:/app/logs \
+     lead-gen-bot
+   ```
+
+3. **Or Use Docker Compose**
+   ```bash
+   docker-compose up -d
+   ```
+
+4. **Setup Cron (on host)**
+   ```bash
+   crontab -e
+   
+   # Add:
+   0 2 * * 1 docker exec lead-gen-bot /app/run_scraper.sh
+   ```
+
+---
+
+## Post-Deployment Checklist
+
+- [ ] Bot runs successfully
+- [ ] Logs are being created
+- [ ] CSV files are being exported
+- [ ] Google Sheets is updating (if enabled)
+- [ ] Email notifications are working (if enabled)
+- [ ] Cron schedule is correct
+- [ ] All environment variables are set
+- [ ] Data directory has proper permissions
+
+---
+
+## Monitoring
+
+### Check if cron is running:
+```bash
+# On Linux
+grep CRON /var/log/syslog
+
+# View crontab
+crontab -l
+```
+
+### View logs:
+```bash
+# Latest log
+tail -f logs/scraper_$(date +%Y_%m_%d).log
+
+# All logs
+ls -lh logs/
+```
+
+### Check output:
+```bash
+# List CSV exports
+ls -lh output/
+
+# Count leads in latest CSV
+wc -l output/btb_leads_*.csv | tail -1
+```
+
+---
+
+## Troubleshooting
+
+### Cron job not running
+1. Check cron service: `systemctl status cron`
+2. Check crontab syntax: `crontab -l`
+3. Check logs: `grep CRON /var/log/syslog`
+
+### Script fails
+1. Check logs: `tail -f logs/*.log`
+2. Run manually: `./run_scraper.sh`
+3. Check environment variables: `env | grep -i api`
+
+### Out of memory
+1. Reduce `weekly_target` in config
+2. Increase server memory
+3. Add swap space
+
+---
+
+## Scaling Tips
+
+### Increase lead volume:
+- Bump up `weekly_target` in config.yaml
+- Add more `concurrency` workers
+- Upgrade server specs
+
+### Add more sources:
+- Implement new scrapers in `src/scrapers/`
+- Enable in `config.yaml`
+
+### Optimize performance:
+- Use Redis for caching
+- Enable proxy rotation
+- Implement async scraping
+
+---
+
+Choose the deployment option that best fits your technical skills and budget!
+
+

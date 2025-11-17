@@ -1,0 +1,291 @@
+>> python src/main.py
+2025-11-05 11:07:39 | INFO     | ============================================================
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 24, in main
+    logger.info("🚀 LEAD GENERATION BOT STARTED")
+Message: '🚀 LEAD GENERATION BOT STARTED'
+Arguments: ()
+2025-11-05 11:07:39 | INFO     | 🚀 LEAD GENERATION BOT STARTED
+2025-11-05 11:07:39 | INFO     | ============================================================
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 33, in main
+    logger.info(f"✅ Configuration loaded")
+Message: '✅ Configuration loaded'
+Arguments: ()
+2025-11-05 11:07:39 | INFO     | ✅ Configuration loaded
+2025-11-05 11:07:39 | INFO     |    Target: 100 leads
+2025-11-05 11:07:39 | INFO     |    Industries: property_management
+2025-11-05 11:07:39 | INFO     |    States: IL
+2025-11-05 11:07:39 | INFO     |
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4e1' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 40, in main
+    logger.info("📡 Initializing scrapers...")
+Message: '📡 Initializing scrapers...'
+Arguments: ()
+2025-11-05 11:07:39 | INFO     | 📡 Initializing scrapers...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 36: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 49, in main
+    logger.info("   ✓ Directory scraper (IREM/BOMA)")
+Message: '   ✓ Directory scraper (IREM/BOMA)'
+Arguments: ()
+2025-11-05 11:07:39 | INFO     |    ✓ Directory scraper (IREM/BOMA)
+2025-11-05 11:07:39 | INFO     | 
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f50d' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 58, in main
+    logger.info("🔍 Starting scraping process...")
+Message: '🔍 Starting scraping process...'
+Arguments: ()
+2025-11-05 11:07:39 | INFO     | 🔍 Starting scraping process...
+2025-11-05 11:07:40 | INFO     |    Scraping from DirectoryScraper...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 36: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 64, in main
+    logger.info(f"   ✓ Collected {len(leads):,} leads from {scraper.name}")
+Message: '   ✓ Collected 0 leads from DirectoryScraper'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     |    ✓ Collected 0 leads from DirectoryScraper
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 67, in main
+    logger.info(f"✅ Total scraped: {len(all_leads):,} leads")
+Message: '✅ Total scraped: 0 leads'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ Total scraped: 0 leads
+2025-11-05 11:07:44 | INFO     |
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f504' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 71, in main
+    logger.info("🔄 Deduplicating leads...")
+Message: '🔄 Deduplicating leads...'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | 🔄 Deduplicating leads...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 74, in main
+    logger.info(f"✅ Removed {duplicates:,} duplicates")
+Message: '✅ Removed 0 duplicates'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ Removed 0 duplicates
+2025-11-05 11:07:44 | INFO     |    Unique leads: 0
+2025-11-05 11:07:44 | INFO     |
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4e7' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 80, in main
+    logger.info(f"📧 Verifying emails ({config['verification']['mode']} mode)...")
+Message: '📧 Verifying emails (basic mode)...'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | 📧 Verifying emails (basic mode)...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 89, in main
+    logger.info(f"✅ Email verification complete:")
+Message: '✅ Email verification complete:'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ Email verification complete:
+2025-11-05 11:07:44 | INFO     |    Valid for export: 0
+2025-11-05 11:07:44 | INFO     | 
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4ca' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 105, in main
+    logger.info("📊 Segmenting leads...")
+Message: '📊 Segmenting leads...'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | 📊 Segmenting leads...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 114, in main
+    logger.info("✅ Segmentation complete:")
+Message: '✅ Segmentation complete:'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ Segmentation complete:
+2025-11-05 11:07:44 | INFO     |
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4be' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 120, in main
+    logger.info("💾 Exporting results...")
+Message: '💾 Exporting results...'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | 💾 Exporting results...
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 125, in main
+    logger.info(f"✅ CSV exported: {csv_path}")
+Message: '✅ CSV exported: output\\btb_leads_2025_11_05.csv'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ CSV exported: output\btb_leads_2025_11_05.csv
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 33-34: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 136, in main
+    logger.info("⏭️  Google Sheets export disabled")
+Message: '⏭️  Google Sheets export disabled'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ⏭️  Google Sheets export disabled
+2025-11-05 11:07:44 | INFO     | 
+2025-11-05 11:07:44 | INFO     | ============================================================
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 33: character maps to <undefined>
+Call stack:
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 175, in <module>
+    sys.exit(main())
+  File "E:\Programs\UPWORK projects\austin_lead_generation\src\main.py", line 142, in main
+    logger.info("✅ JOB COMPLETED SUCCESSFULLY")
+Message: '✅ JOB COMPLETED SUCCESSFULLY'
+Arguments: ()
+2025-11-05 11:07:44 | INFO     | ✅ JOB COMPLETED SUCCESSFULLY
+2025-11-05 11:07:44 | INFO     | ============================================================
+2025-11-05 11:07:44 | INFO     | Runtime: 0:00:04.942851

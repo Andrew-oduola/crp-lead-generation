@@ -1,0 +1,172 @@
+[
+    [
+        {
+            "query": "restaurants companies in IL, USA",
+            "name": "Taste America Restaurant Group",
+            "name_for_emails": "Taste America Restaurant Group",
+            "place_id": "ChIJFz8SfKksDogRvmJUzKa3z0U",
+            "google_id": "0x880e2ca97c123f17:0x45cfb7a6cc5462be",
+            "kgmid": "/g/1tdfz9j7",
+            "full_address": "1 N LaSalle St, Chicago, IL 60602",
+            "borough": "Chicago Loop",
+            "street": "1 N LaSalle St",
+            "postal_code": "60602",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Chicago",
+            "us_state": "Illinois",
+            "state": "Illinois",
+            "plus_code": "86HJV9J9+W5",
+            "latitude": 41.8823113,
+            "longitude": -87.6320215,
+            "h3": "892664c1a9bffff",
+            "time_zone": "America/Chicago",
+            "popular_times": null,
+            "site": "http://catch35.com/",
+            "phone": "+1 312-644-9100",
+            "type": "American restaurant",
+            "logo": null,
+            "description": null,
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "American restaurant, Corporate office",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 5,
+            "reviews": 3,
+            "photos_count": 1,
+            "cid": "5030441235816669886",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJFz8SfKksDogRvmJUzKa3z0U&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "5030441235816669886",
+            "photo": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=RIfFMHAIpAi0R3uXV85_Iw&cb_client=search.gws-prod.gps&w=800&h=500&yaw=98.23763&pitch=0&thumbfov=100",
+            "street_view": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=RIfFMHAIpAi0R3uXV85_Iw&cb_client=search.gws-prod.gps&w=1600&h=1000&yaw=98.23763&pitch=0&thumbfov=100",
+            "working_hours": {
+                "Sunday": "Closed",
+                "Monday": "9AM-5PM",
+                "Tuesday": "9AM-5PM",
+                "Wednesday": "9AM-5PM",
+                "Thursday": "9AM-5PM",
+                "Friday": "9AM-5PM",
+                "Saturday": "Closed"
+            },
+            "working_hours_csv_compatible": "Sunday,|Monday,9AM,5PM|Tuesday,9AM,5PM|Wednesday,9AM,5PM|Thursday,9AM,5PM|Friday,9AM,5PM|Saturday,",
+            "working_hours_old_format": "Sunday:Closed|Monday:9AM-5PM|Tuesday:9AM-5PM|Wednesday:9AM-5PM|Thursday:9AM-5PM|Friday:9AM-5PM|Saturday:Closed",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible restroom": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Cocktails": true,
+                    "Comfort food": true,
+                    "Quick bite": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Dessert": true
+                },
+                "Amenities": {
+                    "Restroom": true
+                },
+                "Atmosphere": {
+                    "Casual": true
+                },
+                "Crowd": {
+                    "Groups": true
+                },
+                "Planning": {
+                    "Accepts reservations": true
+                }
+            },
+            "range": null,
+            "prices": null,
+            "reviews_per_score": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 3
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": null,
+            "verified": false,
+            "owner_title": "Taste America Restaurant Group",
+            "owner_link": null,
+            "location_link": "https://www.google.com/maps/place/Taste+America+Restaurant+Group/@41.8823113,-87.6320215,14z/data=!4m8!1m2!2m1!1sTaste+America+Restaurant+Group!3m4!1s0x880e2ca97c123f17:0x45cfb7a6cc5462be!8m2!3d41.8823113!4d-87.6320215",
+            "location_reviews_link": "https://www.google.com/maps/place/Taste+America+Restaurant+Group/@41.8823113,-87.6320215,13.99z/data=!4m16!1m7!3m6!1s0x880e2ca97c123f17:0x45cfb7a6cc5462be!2sTaste+America+Restaurant+Group!8m2!3d41.8823113!4d-87.6320215!16s%2Fg%2F11ckvg1dmb!3m7!1s0x880e2ca97c123f17:0x45cfb7a6cc5462be!8m2!3d41.8823113!4d-87.6320215!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu",
+            "contacts": [
+                {
+                    "email": "sberngard@tasteamerica.net",
+                    "full_name": "Samuel Berngard",
+                    "title": "ceo",
+                    "phones": []
+                },
+                {
+                    "email": "jhastings@tasteamerica.net",
+                    "full_name": "Jean Hastings",
+                    "title": "event consultant",
+                    "phones": []
+                },
+                {
+                    "email": "blecompte@tasteamerica.net",
+                    "full_name": "Bill Lecompte",
+                    "title": "partner",
+                    "phones": []
+                },
+                {
+                    "email": "jobro1@prodigy.net",
+                    "full_name": "John Bruning",
+                    "title": "trainer",
+                    "phones": []
+                },
+                {
+                    "email": "sringyte@buffalowildwings.com",
+                    "full_name": "Sandra Ringyte",
+                    "title": "general manager",
+                    "phones": []
+                },
+                {
+                    "email": "southport@chicagosound.com",
+                    "full_name": "Sam Berngard",
+                    "title": "site manager",
+                    "phones": []
+                },
+                {
+                    "email": "mphilip@tasteamerica.net",
+                    "full_name": "",
+                    "title": "",
+                    "phones": []
+                },
+                {
+                    "email": "naperville@catch35.com",
+                    "full_name": "",
+                    "title": "",
+                    "phones": []
+                }
+            ]
+        }
+    ]
+]

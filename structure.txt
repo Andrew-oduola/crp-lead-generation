@@ -1,0 +1,18 @@
+lead-gen-bot/
+├── config.yaml
+├── .env.example
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── run_scraper.sh
+├── setup.sh
+├── Makefile
+├── README.md
+└── src/
+    ├── main.py
+    ├── config.py
+    ├── scrapers/
+    ├── verification/
+    ├── processing/
+    ├── export/
+    └── utils/

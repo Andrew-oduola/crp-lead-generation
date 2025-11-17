@@ -1,0 +1,214 @@
+scraping:
+  weekly_target: 50  # Target 300k leads total
+  
+  # Industries for CPR training (VERY IMPORTANT)
+  industries:
+    # - daycare centers
+    # - nursing homes
+    # - assisted living
+    # - home health agencies
+    - medical offices
+    # - dental offices
+    # - security companies
+    # - gyms
+    # - fitness centers
+    # - schools
+    # - camps
+    # - warehouses
+    # - manufacturing
+  
+  # Geographic targeting: 50-60 mile radius from St. Charles, IL 60174
+  zip_codes:
+    # St. Charles area
+    - "60174"
+    - "60175"
+    # # Geneva
+    # - "60134"
+    # # Batavia
+    # - "60510"
+    # # Elgin
+    # - "60120"
+    # - "60123"
+    # - "60136"
+    # # Aurora
+    # - "60504"
+    # - "60505"
+    # - "60506"
+    # - "60507"
+    # - "60519"
+    # - "60538"
+    # - "60539"
+    # - "60542"
+    # - "60568"
+    # # Naperville
+    # - "60540"
+    # - "60563"
+    # - "60564"
+    # - "60565"
+    # # Schaumburg
+    # - "60173"
+    # - "60193"
+    # - "60194"
+    # - "60195"
+    # - "60196"
+    # # Joliet
+    # - "60431"
+    # - "60432"
+    # - "60433"
+    # - "60435"
+    # - "60436"
+    # - "60586"
+    # # Wheaton
+    # - "60187"
+    # - "60189"
+    # # Carol Stream
+    # - "60116"
+    # - "60128"
+    # - "60188"
+    # # Bloomingdale
+    # - "60108"
+    # # Addison
+    # - "60101"
+    # # West Chicago
+    # - "60185"
+    # - "60186"
+    # # Bartlett
+    # - "60103"
+    # # Hanover Park
+    # - "60133"
+    # # Hoffman Estates
+    # - "60169"
+    # - "60192"
+    # # Palatine
+    # - "60055"
+    # - "60067"
+    # - "60074"
+    # # Arlington Heights
+    # - "60004"
+    # - "60005"
+    # - "60006"
+    # # Mount Prospect
+    # - "60056"
+    # # Des Plaines
+    # - "60016"
+    # - "60017"
+    # - "60018"
+    # - "60019"
+    # # Elk Grove Village
+    # - "60007"
+    # # Glendale Heights
+    # - "60139"
+    # # Lombard
+    # - "60148"
+    # # Downers Grove
+    # - "60515"
+    # - "60516"
+    # # Lisle
+    # - "60532"
+    # # Woodridge
+    # - "60517"
+    # - "60561"
+    # # Bolingbrook
+    # - "60440"
+    # - "60490"
+    # # Plainfield
+    # - "60544"
+    # - "60585"
+    # # Romeoville
+    # - "60446"
+    # # Oswego
+    # - "60543"
+    # # Yorkville
+    # - "60560"
+    # # Montgomery
+    # - "60538"
+    # # North Aurora
+    # - "60542"
+    # # Sugar Grove
+    # - "60554"
+    # # Big Rock
+    # - "60511"
+    # # Warrenville
+    # - "60555"
+    # # Winfield
+    # - "60190"
+    # # Glen Ellyn
+    # - "60137"
+    # - "60138"
+    # # Villa Park
+    # - "60181"
+    # # Elmhurst
+    # - "60126"
+    # # Oak Brook
+    # - "60523"
+    # # Hinsdale
+    # - "60521"
+    # - "60522"
+    # # Clarendon Hills
+    # - "60514"
+    # # Westmont
+    # - "60559"
+    # # Darien
+    # - "60561"
+    # # Lemont
+    # - "60439"
+    # - "60441"
+  
+  # Job titles to target (owners, directors, managers, HR, administrators)
+  job_titles:
+    - owner
+    - director
+    - manager
+    - administrator
+    - human resources
+    - hr manager
+    - operations manager
+    - facility manager
+    - executive director
+  
+  sources:
+    google_maps: false
+    outscraper: true  # Using Outscraper with contact enrichment
+    irem_directory: false
+    boma_directory: false
+  
+  concurrency: 3
+  retry_attempts: 3
+  timeout: 60
+
+verification:
+  enabled: true
+  mode: basic
+  allowed_statuses:
+    - valid
+    - catch-all
+    - missing  # Allow leads without emails initially
+  
+  # Email rules
+  deduplicate_emails: true  # One email per person
+  allow_multiple_contacts_per_company: true  # Multiple people from same company OK
+
+processing:
+  deduplicate: true
+  deduplicate_by: email  # Dedupe by email address (one email per person)
+  segment_by_tier: false  # Not needed for CPR leads
+  
+export:
+  csv:
+    enabled: true
+    path: ./output/
+    filename_format: "cpr_leads_{date}.csv"
+  
+  google_sheets:
+    enabled: false
+
+notifications:
+  email:
+    enabled: false
+  slack:
+    enabled: false
+
+logging:
+  level: INFO
+  file_path: ./logs/
+  console_output: true

@@ -1,0 +1,169 @@
+[
+    {
+        "query": "https://cornerstonerestaurants.com",
+        "details": {
+            "founded": "2015",
+            "size": {
+                "f": 5,
+                "t": 9
+            },
+            "country": "US",
+            "industry": [
+                "restaurants"
+            ],
+            "name": "cornerstone management consulting inc",
+            "sales": "less than $500,000",
+            "sub_industry": [
+                "management consulting"
+            ],
+            "address": "225 RIVER ST # 1",
+            "city": "chicago",
+            "postal_code": "60612",
+            "state": "IL",
+            "sic": "581208"
+        },
+        "emails": [
+            {
+                "full_name": "Alyssa Breen",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "marketing manager",
+                "level": "manager",
+                "socials": {
+                    "linkedin": "alyssa-breen-53048264"
+                },
+                "value": "abreen@crgchicago.com"
+            },
+            {
+                "full_name": "Sue Fischer",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "chairman",
+                "level": "entry",
+                "value": "sfischer@crgchicago.com"
+            },
+            {
+                "full_name": "David Zadikoff",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "chief executive officer",
+                "level": "c_suite",
+                "inferred_salary": "150,000-250,000",
+                "gender": "m",
+                "socials": {
+                    "linkedin": "david-zadikoff-282a68"
+                },
+                "value": "dzadikoff@cmcichicago.com"
+            },
+            {
+                "full_name": "Mia Lieberman",
+                "phones": [
+                    {
+                        "value": "13125631010"
+                    }
+                ],
+                "value": "mia@bellyqchicago.com"
+            },
+            {
+                "full_name": "Randy Singer",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "director of hr",
+                "level": "director",
+                "socials": {
+                    "linkedin": "randall-singer-phr-shrm-cp-b0b0821"
+                },
+                "value": "rsinger@crgchicago.com"
+            },
+            {
+                "full_name": "Matt Goldstick",
+                "phones": [
+                    {
+                        "value": "3124558626Ext106"
+                    }
+                ],
+                "title": "financial manager",
+                "level": "manager",
+                "socials": {
+                    "linkedin": "mattgoldstick"
+                },
+                "value": "mgoldstick@crgchicagao.com"
+            }
+        ],
+        "phones": [
+            {
+                "value": "13124558626",
+                "source": "meta"
+            },
+            {
+                "value": "13124558626"
+            },
+            {
+                "value": "13124558626"
+            }
+        ],
+        "site_data": {
+            "title": "Homepage - Cornerstone Restaurant Group"
+        },
+        "socials": {
+            "facebook": "https://www.facebook.com/cornerstonerestaurantgroup/",
+            "instagram": "https://www.instagram.com/tableatcrate",
+            "linkedin": "http://www.linkedin.com/company/1805493"
+        },
+        "contacts": [
+            {
+                "full_name": "Alyssa Breen",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "marketing manager",
+                "level": "manager",
+                "socials": {
+                    "linkedin": "alyssa-breen-53048264"
+                },
+                "value": "abreen@crgchicago.com"
+            },
+            {
+                "full_name": "Sue Fischer",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "chairman",
+                "level": "entry",
+                "value": "sfischer@crgchicago.com"
+            },
+            {
+                "full_name": "David Zadikoff",
+                "phones": [
+                    {
+                        "value": "13124558626"
+                    }
+                ],
+                "title": "chief executive officer",
+                "level": "c_suite",
+                "inferred_salary": "150,000-250,000",
+                "gender": "m",
+                "socials": {
+                    "linkedin": "david-zadikoff-282a68"
+                },
+                "value": "dzadikoff@cmcichicago.com"
+            }
+        ]
+    }
+]

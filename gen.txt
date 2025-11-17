@@ -1,0 +1,1529 @@
+# ============================================================================
+# COMPLETE LEAD GENERATION BOT - PROJECT FILES
+# ============================================================================
+# This is a multi-file project. Copy each section to its respective file.
+# Follow the directory structure indicated in comments.
+
+# ============================================================================
+# FILE: requirements.txt
+# ============================================================================
+# Python Dependencies
+# Install with: pip install -r requirements.txt
+
+scrapy==2.11.0
+playwright==1.40.0
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+dnspython==2.4.2
+email-validator==2.1.0
+pyyaml==6.0.1
+python-dotenv==1.0.0
+gspread==5.12.0
+oauth2client==4.1.3
+pandas==2.1.4
+aiohttp==3.9.1
+tenacity==8.2.3
+redis==5.0.1
+
+# ============================================================================
+# FILE: config.yaml
+# ============================================================================
+# Main Configuration File
+
+scraping:
+  weekly_target: 75000
+  industries:
+    - property_management
+    - gyms
+    - hoa_management
+  
+  states:
+    - IL
+    - TX
+    - FL
+    - CA
+    - NY
+  
+  job_titles:
+    - property manager
+    - regional manager
+    - asset manager
+    - facility director
+    - portfolio manager
+    - operations manager
+  
+  sources:
+    google_maps: true
+    irem_directory: true
+    boma_directory: false
+    apartments_com: true
+  
+  concurrency: 8
+  retry_attempts: 3
+  timeout: 30
+
+verification:
+  enabled: true
+  mode: basic  # Options: basic, api
+  allowed_statuses:
+    - valid
+    - catch-all
+  
+  # Disposable email domains to filter
+  disposable_domains:
+    - tempmail.com
+    - guerrillamail.com
+    - 10minutemail.com
+
+processing:
+  deduplicate: true
+  segment_by_tier: true
+  tiers:
+    tier1: 500  # 500+ units
+    tier2: 100  # 100-499 units
+    tier3: 50   # 50-99 units
+
+export:
+  csv:
+    enabled: true
+    path: ./output/
+    filename_format: "btb_leads_{date}.csv"
+  
+  google_sheets:
+    enabled: false  # Set to true when ready
+    spreadsheet_id: ""
+    sheet_name: "B2B Leads Master"
+    append_mode: true
+
+notifications:
+  email:
+    enabled: false  # Set to true when SMTP configured
+    to: "your-email@example.com"
+  
+  slack:
+    enabled: false
+    webhook_url: ""
+
+logging:
+  level: INFO
+  file_path: ./logs/
+  console_output: true
+
+# ============================================================================
+# FILE: .env.example
+# ============================================================================
+# Environment Variables Template
+# Copy to .env and fill in your actual values
+
+# Google Sheets API
+GOOGLE_SHEETS_CREDENTIALS_JSON=./credentials.json
+
+# Email Verification APIs (optional)
+NEVERBOUNCE_API_KEY=your_api_key_here
+ZEROBOUNCE_API_KEY=your_api_key_here
+
+# Proxy Configuration (optional but recommended)
+PROXY_URL=http://username:password@proxy.example.com:8080
+PROXY_ENABLED=false
+
+# SMTP for Email Notifications
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+
+# Slack Webhook (optional)
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+
+# ============================================================================
+# FILE: src/config.py
+# ============================================================================
+# Configuration Loader
+
+import yaml
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+def load_config():
+    """Load configuration from config.yaml"""
+    config_path = Path(__file__).parent.parent / 'config.yaml'
+    
+    with open(config_path, 'r') as f:
+        config = yaml.safe_load(f)
+    
+    # Inject environment variables
+    config['env'] = {
+        'google_sheets_credentials': os.getenv('GOOGLE_SHEETS_CREDENTIALS_JSON'),
+        'neverbounce_api_key': os.getenv('NEVERBOUNCE_API_KEY'),
+        'zerobounce_api_key': os.getenv('ZEROBOUNCE_API_KEY'),
+        'proxy_url': os.getenv('PROXY_URL'),
+        'proxy_enabled': os.getenv('PROXY_ENABLED', 'false').lower() == 'true',
+        'smtp_host': os.getenv('SMTP_HOST'),
+        'smtp_port': int(os.getenv('SMTP_PORT', 587)),
+        'smtp_user': os.getenv('SMTP_USER'),
+        'smtp_password': os.getenv('SMTP_PASSWORD'),
+        'slack_webhook': os.getenv('SLACK_WEBHOOK_URL'),
+    }
+    
+    return config
+
+# ============================================================================
+# FILE: src/utils/logger.py
+# ============================================================================
+# Logging Utility
+
+import logging
+import sys
+from pathlib import Path
+from datetime import datetime
+
+def setup_logger():
+    """Setup logging configuration"""
+    
+    # Create logs directory
+    log_dir = Path(__file__).parent.parent.parent / 'logs'
+    log_dir.mkdir(exist_ok=True)
+    
+    # Log filename with timestamp
+    log_file = log_dir / f"scraper_{datetime.now().strftime('%Y_%m_%d')}.log"
+    
+    # Configure logging
+    logger = logging.getLogger('lead_gen_bot')
+    logger.setLevel(logging.INFO)
+    
+    # File handler
+    file_handler = logging.FileHandler(log_file)
+    file_handler.setLevel(logging.INFO)
+    
+    # Console handler
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setLevel(logging.INFO)
+    
+    # Formatter
+    formatter = logging.Formatter(
+        '%(asctime)s | %(levelname)-8s | %(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S'
+    )
+    
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+    
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+    
+    return logger
+
+# ============================================================================
+# FILE: src/utils/notifier.py
+# ============================================================================
+# Notification Utility (Email & Slack)
+
+import smtplib
+import requests
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+def send_summary(config, stats, logger):
+    """Send job completion summary via email/Slack"""
+    
+    # Build summary message
+    message = f"""
+Lead Generation Bot - Weekly Scrape Complete ✅
+
+📊 Summary:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Total scraped: {stats['total_scraped']:,}
+• Duplicates removed: {stats['duplicates_removed']:,}
+• Valid emails: {stats['valid_emails']:,}
+• Validity rate: {stats['validity_rate']:.1f}%
+• Runtime: {stats['runtime']}
+
+📁 Output:
+• CSV: {stats['csv_path']}
+• Google Sheets: {'Updated' if config['export']['google_sheets']['enabled'] else 'Disabled'}
+
+⏰ Next run: Next Monday, 2:00 AM UTC
+"""
+    
+    # Send email
+    if config['notifications']['email']['enabled']:
+        try:
+            send_email(config, message, logger)
+            logger.info("📧 Email notification sent")
+        except Exception as e:
+            logger.error(f"❌ Email failed: {e}")
+    
+    # Send Slack
+    if config['notifications']['slack']['enabled']:
+        try:
+            send_slack(config, message, logger)
+            logger.info("💬 Slack notification sent")
+        except Exception as e:
+            logger.error(f"❌ Slack failed: {e}")
+
+def send_email(config, message, logger):
+    """Send email via SMTP"""
+    env = config['env']
+    
+    msg = MIMEMultipart()
+    msg['From'] = env['smtp_user']
+    msg['To'] = config['notifications']['email']['to']
+    msg['Subject'] = "Lead Gen Bot - Weekly Scrape Complete"
+    
+    msg.attach(MIMEText(message, 'plain'))
+    
+    with smtplib.SMTP(env['smtp_host'], env['smtp_port']) as server:
+        server.starttls()
+        server.login(env['smtp_user'], env['smtp_password'])
+        server.send_message(msg)
+
+def send_slack(config, message, logger):
+    """Send Slack notification"""
+    webhook_url = config['env']['slack_webhook']
+    
+    payload = {
+        "text": message,
+        "username": "Lead Gen Bot"
+    }
+    
+    response = requests.post(webhook_url, json=payload)
+    response.raise_for_status()
+
+# ============================================================================
+# FILE: src/scrapers/base_scraper.py
+# ============================================================================
+# Base Scraper Class
+
+from abc import ABC, abstractmethod
+import time
+import random
+
+class BaseScraper(ABC):
+    """Abstract base class for all scrapers"""
+    
+    def __init__(self, config):
+        self.config = config
+        self.name = self.__class__.__name__
+        self.leads = []
+    
+    @abstractmethod
+    def scrape(self):
+        """Implement scraping logic in subclass"""
+        pass
+    
+    def rate_limit(self, min_delay=1, max_delay=3):
+        """Random delay to avoid rate limiting"""
+        time.sleep(random.uniform(min_delay, max_delay))
+    
+    def build_lead(self, data):
+        """Build standardized lead object"""
+        return {
+            'full_name': data.get('name', '').strip(),
+            'email': data.get('email', '').strip().lower(),
+            'title': data.get('title', '').strip(),
+            'company_name': data.get('company', '').strip(),
+            'company_size': data.get('size', ''),
+            'website': data.get('website', '').strip(),
+            'phone': data.get('phone', '').strip(),
+            'address': data.get('address', '').strip(),
+            'city': data.get('city', '').strip(),
+            'state': data.get('state', '').strip(),
+            'zip_code': data.get('zip', '').strip(),
+            'source': self.name,
+            'source_url': data.get('source_url', ''),
+        }
+
+# ============================================================================
+# FILE: src/scrapers/google_maps.py
+# ============================================================================
+# Google Maps Scraper
+
+import requests
+from bs4 import BeautifulSoup
+from .base_scraper import BaseScraper
+
+class GoogleMapsScraper(BaseScraper):
+    """
+    Scraper for Google Maps business listings
+    NOTE: Consider using Google Places API for legal compliance
+    """
+    
+    def scrape(self):
+        """Scrape Google Maps listings"""
+        leads = []
+        
+        # WARNING: Direct scraping of Google Maps violates ToS
+        # This is a placeholder - use Google Places API instead
+        
+        for industry in self.config['scraping']['industries']:
+            for state in self.config['scraping']['states']:
+                # Example: Search for "property management companies in Illinois"
+                query = f"{industry.replace('_', ' ')} companies in {state}"
+                
+                # TODO: Implement Google Places API integration
+                # places_results = self.search_google_places(query)
+                # leads.extend(self.parse_places_results(places_results))
+                
+                pass
+        
+        return leads
+    
+    def search_google_places(self, query):
+        """Use Google Places API (requires API key)"""
+        # Placeholder for Google Places API integration
+        # https://developers.google.com/maps/documentation/places/web-service
+        pass
+
+# ============================================================================
+# FILE: src/scrapers/directory_scraper.py
+# ============================================================================
+# Directory Scraper (IREM, BOMA, etc.)
+
+import requests
+from bs4 import BeautifulSoup
+from .base_scraper import BaseScraper
+
+class DirectoryScraper(BaseScraper):
+    """
+    Scraper for industry directories (IREM, BOMA)
+    """
+    
+    IREM_URL = "https://www.irem.org/find-a-company"
+    
+    def scrape(self):
+        """Scrape directory listings"""
+        leads = []
+        
+        # Check which directories are enabled
+        if self.config['scraping']['sources'].get('irem_directory'):
+            leads.extend(self.scrape_irem())
+        
+        if self.config['scraping']['sources'].get('boma_directory'):
+            leads.extend(self.scrape_boma())
+        
+        return leads
+    
+    def scrape_irem(self):
+        """Scrape IREM directory"""
+        leads = []
+        
+        for state in self.config['scraping']['states']:
+            try:
+                # Example implementation (adjust based on actual site structure)
+                params = {'state': state}
+                response = requests.get(self.IREM_URL, params=params, timeout=30)
+                
+                if response.status_code == 200:
+                    soup = BeautifulSoup(response.content, 'html.parser')
+                    
+                    # Parse listings (adjust selectors based on actual HTML)
+                    listings = soup.find_all('div', class_='company-listing')
+                    
+                    for listing in listings:
+                        lead = self.parse_irem_listing(listing)
+                        if lead:
+                            leads.append(lead)
+                
+                self.rate_limit()
+                
+            except Exception as e:
+                print(f"Error scraping IREM for {state}: {e}")
+        
+        return leads
+    
+    def parse_irem_listing(self, listing):
+        """Parse individual IREM listing"""
+        try:
+            data = {
+                'company': listing.find('h3', class_='company-name').text,
+                'address': listing.find('div', class_='address').text,
+                'phone': listing.find('a', class_='phone').text,
+                'website': listing.find('a', class_='website')['href'],
+                'source_url': self.IREM_URL,
+            }
+            
+            # Extract email if available
+            email_tag = listing.find('a', href=lambda x: x and 'mailto:' in x)
+            if email_tag:
+                data['email'] = email_tag['href'].replace('mailto:', '')
+            
+            return self.build_lead(data)
+            
+        except Exception as e:
+            return None
+    
+    def scrape_boma(self):
+        """Scrape BOMA directory"""
+        # Similar implementation for BOMA
+        return []
+
+# ============================================================================
+# FILE: src/verification/email_verifier.py
+# ============================================================================
+# Email Verification Module
+
+import re
+import dns.resolver
+import requests
+from email_validator import validate_email, EmailNotValidError
+
+class EmailVerifier:
+    """Email verification with multiple modes"""
+    
+    DISPOSABLE_DOMAINS = [
+        'tempmail.com', 'guerrillamail.com', '10minutemail.com',
+        'throwaway.email', 'mailinator.com', 'sharklasers.com'
+    ]
+    
+    def __init__(self, config):
+        self.config = config
+        self.mode = config['verification']['mode']
+        self.api_key = config['env'].get('neverbounce_api_key')
+    
+    def verify_batch(self, leads):
+        """Verify emails for batch of leads"""
+        verified_leads = []
+        
+        for lead in leads:
+            email = lead.get('email', '')
+            
+            if not email:
+                lead['email_status'] = 'missing'
+                verified_leads.append(lead)
+                continue
+            
+            # Choose verification method
+            if self.mode == 'basic':
+                status = self.verify_basic(email)
+            elif self.mode == 'api':
+                status = self.verify_api(email)
+            else:
+                status = 'unknown'
+            
+            lead['email_status'] = status
+            verified_leads.append(lead)
+        
+        return verified_leads
+    
+    def verify_basic(self, email):
+        """Basic email verification (no API)"""
+        
+        # 1. Syntax validation
+        if not self.is_valid_syntax(email):
+            return 'invalid'
+        
+        # 2. Disposable domain check
+        if self.is_disposable(email):
+            return 'invalid'
+        
+        # 3. MX record check
+        if not self.has_mx_record(email):
+            return 'invalid'
+        
+        return 'valid'
+    
+    def is_valid_syntax(self, email):
+        """Check email syntax"""
+        try:
+            validate_email(email, check_deliverability=False)
+            return True
+        except EmailNotValidError:
+            return False
+    
+    def is_disposable(self, email):
+        """Check if email is from disposable domain"""
+        domain = email.split('@')[-1].lower()
+        return domain in self.DISPOSABLE_DOMAINS
+    
+    def has_mx_record(self, email):
+        """Check if domain has MX records"""
+        try:
+            domain = email.split('@')[-1]
+            dns.resolver.resolve(domain, 'MX')
+            return True
+        except Exception:
+            return False
+    
+    def verify_api(self, email):
+        """Verify email using external API (NeverBounce/ZeroBounce)"""
+        if not self.api_key:
+            return self.verify_basic(email)
+        
+        try:
+            # Example: NeverBounce API
+            url = "https://api.neverbounce.com/v4/single/check"
+            params = {
+                'key': self.api_key,
+                'email': email
+            }
+            
+            response = requests.get(url, params=params, timeout=10)
+            data = response.json()
+            
+            # Map API response to our status
+            result = data.get('result', 'unknown')
+            
+            if result == 'valid':
+                return 'valid'
+            elif result in ['catchall', 'unknown']:
+                return 'catch-all'
+            else:
+                return 'invalid'
+                
+        except Exception as e:
+            # Fallback to basic verification
+            return self.verify_basic(email)
+
+# ============================================================================
+# FILE: src/processing/deduplicator.py
+# ============================================================================
+# Deduplication Module
+
+import sqlite3
+import hashlib
+from pathlib import Path
+
+class Deduplicator:
+    """Deduplicate leads using SQLite"""
+    
+    def __init__(self):
+        self.db_path = Path(__file__).parent.parent.parent / 'data' / 'leads.db'
+        self.db_path.parent.mkdir(exist_ok=True)
+        self._init_db()
+    
+    def _init_db(self):
+        """Initialize SQLite database"""
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS seen_leads (
+                email_hash TEXT PRIMARY KEY,
+                company_hash TEXT,
+                first_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        
+        conn.commit()
+        conn.close()
+    
+    def deduplicate(self, leads):
+        """Remove duplicate leads"""
+        unique_leads = []
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        
+        for lead in leads:
+            email_hash = self._hash_email(lead.get('email', ''))
+            company_hash = self._hash_company(lead.get('company_name', ''))
+            
+            # Check if we've seen this lead before
+            cursor.execute(
+                'SELECT email_hash FROM seen_leads WHERE email_hash = ?',
+                (email_hash,)
+            )
+            
+            if cursor.fetchone() is None:
+                # New lead - add to database
+                cursor.execute(
+                    'INSERT INTO seen_leads (email_hash, company_hash) VALUES (?, ?)',
+                    (email_hash, company_hash)
+                )
+                unique_leads.append(lead)
+        
+        conn.commit()
+        conn.close()
+        
+        return unique_leads
+    
+    def _hash_email(self, email):
+        """Create hash of email"""
+        return hashlib.md5(email.lower().encode()).hexdigest()
+    
+    def _hash_company(self, company):
+        """Create hash of company name"""
+        return hashlib.md5(company.lower().encode()).hexdigest()
+
+# ============================================================================
+# FILE: src/processing/segmenter.py
+# ============================================================================
+# Lead Segmentation Module
+
+class LeadSegmenter:
+    """Segment leads by tier and region"""
+    
+    def __init__(self, config):
+        self.config = config
+        self.tiers = config['processing']['tiers']
+    
+    def segment(self, leads):
+        """Segment leads and add tier/region info"""
+        segmented_leads = []
+        
+        for lead in leads:
+            # Classify by tier
+            lead['tier'] = self.classify_tier(lead)
+            
+            # Add region
+            lead['region'] = self.get_region(lead)
+            
+            segmented_leads.append(lead)
+        
+        return segmented_leads
+    
+    def classify_tier(self, lead):
+        """Classify lead into tier based on company size"""
+        size = lead.get('company_size', '')
+        
+        # Try to extract numeric value
+        try:
+            if isinstance(size, str):
+                # Extract first number from string
+                import re
+                numbers = re.findall(r'\d+', size)
+                if numbers:
+                    units = int(numbers[0])
+                else:
+                    return 'tier3'  # Default
+            else:
+                units = int(size)
+            
+            if units >= self.tiers['tier1']:
+                return 'tier1'
+            elif units >= self.tiers['tier2']:
+                return 'tier2'
+            else:
+                return 'tier3'
+                
+        except (ValueError, TypeError):
+            return 'tier3'  # Default to lowest tier
+    
+    def get_region(self, lead):
+        """Get region from state"""
+        state = lead.get('state', '').upper()
+        
+        # Simple region mapping
+        regions = {
+            'IL': 'Midwest',
+            'TX': 'South',
+            'FL': 'South',
+            'CA': 'West',
+            'NY': 'Northeast'
+        }
+        
+        return regions.get(state, 'Other')
+
+# ============================================================================
+# FILE: src/export/csv_exporter.py
+# ============================================================================
+# CSV Export Module
+
+import csv
+from pathlib import Path
+from datetime import datetime
+
+class CSVExporter:
+    """Export leads to CSV"""
+    
+    def __init__(self, config):
+        self.config = config
+        self.output_dir = Path(config['export']['csv']['path'])
+        self.output_dir.mkdir(exist_ok=True)
+    
+    def export(self, leads):
+        """Export leads to CSV file"""
+        
+        # Generate filename
+        date_str = datetime.now().strftime('%Y_%m_%d')
+        filename = self.config['export']['csv']['filename_format'].format(date=date_str)
+        filepath = self.output_dir / filename
+        
+        # Define CSV headers
+        headers = [
+            'full_name', 'email', 'email_status', 'title', 'company_name',
+            'company_size', 'tier', 'phone', 'website', 'address',
+            'city', 'state', 'zip_code', 'region', 'source', 'source_url'
+        ]
+        
+        # Write CSV
+        with open(filepath, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=headers, extrasaction='ignore')
+            writer.writeheader()
+            writer.writerows(leads)
+        
+        return str(filepath)
+
+# ============================================================================
+# FILE: src/export/sheets_exporter.py
+# ============================================================================
+# Google Sheets Export Module
+
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+
+class GoogleSheetsExporter:
+    """Export leads to Google Sheets"""
+    
+    def __init__(self, config):
+        self.config = config
+        self.spreadsheet_id = config['export']['google_sheets']['spreadsheet_id']
+        self.sheet_name = config['export']['google_sheets']['sheet_name']
+        self.client = self._authenticate()
+    
+    def _authenticate(self):
+        """Authenticate with Google Sheets API"""
+        scope = [
+            'https://spreadsheets.google.com/feeds',
+            'https://www.googleapis.com/auth/drive'
+        ]
+        
+        creds_file = self.config['env']['google_sheets_credentials']
+        creds = ServiceAccountCredentials.from_json_keyfile_name(creds_file, scope)
+        
+        return gspread.authorize(creds)
+    
+    def append_leads(self, leads):
+        """Append leads to Google Sheet"""
+        
+        # Open spreadsheet
+        spreadsheet = self.client.open_by_key(self.spreadsheet_id)
+        
+        try:
+            worksheet = spreadsheet.worksheet(self.sheet_name)
+        except gspread.WorksheetNotFound:
+            worksheet = spreadsheet.add_worksheet(
+                title=self.sheet_name,
+                rows=100000,
+                cols=20
+            )
+            # Add headers
+            headers = [
+                'Full Name', 'Email', 'Email Status', 'Title', 'Company',
+                'Company Size', 'Tier', 'Phone', 'Website', 'Address',
+                'City', 'State', 'ZIP', 'Region', 'Source', 'Source URL'
+            ]
+            worksheet.append_row(headers)
+        
+        # Prepare rows
+        rows = []
+        for lead in leads:
+            row = [
+                lead.get('full_name', ''),
+                lead.get('email', ''),
+                lead.get('email_status', ''),
+                lead.get('title', ''),
+                lead.get('company_name', ''),
+                str(lead.get('company_size', '')),
+                lead.get('tier', ''),
+                lead.get('phone', ''),
+                lead.get('website', ''),
+                lead.get('address', ''),
+                lead.get('city', ''),
+                lead.get('state', ''),
+                lead.get('zip_code', ''),
+                lead.get('region', ''),
+                lead.get('source', ''),
+                lead.get('source_url', ''),
+            ]
+            rows.append(row)
+        
+        # Batch append (more efficient)
+        if rows:
+            worksheet.append_rows(rows)
+
+# ============================================================================
+# FILE: src/main.py
+# ============================================================================
+# Main Orchestrator
+
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from config import load_config
+from scrapers.google_maps import GoogleMapsScraper
+from scrapers.directory_scraper import DirectoryScraper
+from verification.email_verifier import EmailVerifier
+from processing.deduplicator import Deduplicator
+from processing.segmenter import LeadSegmenter
+from export.csv_exporter import CSVExporter
+from export.sheets_exporter import GoogleSheetsExporter
+from utils.logger import setup_logger
+from utils.notifier import send_summary
+
+
+def main():
+    """Main orchestrator for lead generation bot"""
+    
+    # Setup logging
+    logger = setup_logger()
+    logger.info("=" * 60)
+    logger.info("🚀 LEAD GENERATION BOT STARTED")
+    logger.info("=" * 60)
+    
+    start_time = datetime.now()
+    
+    try:
+        # Load configuration
+        config = load_config()
+        target = config['scraping']['weekly_target']
+        logger.info(f"✅ Configuration loaded")
+        logger.info(f"   Target: {target:,} leads")
+        logger.info(f"   Industries: {', '.join(config['scraping']['industries'])}")
+        logger.info(f"   States: {', '.join(config['scraping']['states'])}")
+        
+        # Initialize scrapers
+        logger.info("")
+        logger.info("📡 Initializing scrapers...")
+        scrapers = []
+        
+        if config['scraping']['sources']['google_maps']:
+            scrapers.append(GoogleMapsScraper(config))
+            logger.info("   ✓ Google Maps scraper")
+        
+        if config['scraping']['sources']['irem_directory']:
+            scrapers.append(DirectoryScraper(config))
+            logger.info("   ✓ Directory scraper (IREM/BOMA)")
+        
+        # Initialize processors
+        verifier = EmailVerifier(config) if config['verification']['enabled'] else None
+        deduplicator = Deduplicator()
+        segmenter = LeadSegmenter(config)
+        
+        # SCRAPING PHASE
+        logger.info("")
+        logger.info("🔍 Starting scraping process...")
+        all_leads = []
+        
+        for scraper in scrapers:
+            logger.info(f"   Scraping from {scraper.name}...")
+            leads = scraper.scrape()
+            logger.info(f"   ✓ Collected {len(leads):,} leads from {scraper.name}")
+            all_leads.extend(leads)
+        
+        logger.info(f"✅ Total scraped: {len(all_leads):,} leads")
+        
+        # DEDUPLICATION PHASE
+        logger.info("")
+        logger.info("🔄 Deduplicating leads...")
+        unique_leads = deduplicator.deduplicate(all_leads)
+        duplicates = len(all_leads) - len(unique_leads)
+        logger.info(f"✅ Removed {duplicates:,} duplicates")
+        logger.info(f"   Unique leads: {len(unique_leads):,}")
+        
+        # EMAIL VERIFICATION PHASE
+        if verifier:
+            logger.info("")
+            logger.info(f"📧 Verifying emails ({config['verification']['mode']} mode)...")
+            verified_leads = verifier.verify_batch(unique_leads)
+            
+            # Count by status
+            statuses = {}
+            for lead in verified_leads:
+                status = lead.get('email_status', 'unknown')
+                statuses[status] = statuses.get(status, 0) + 1
+            
+            logger.info(f"✅ Email verification complete:")
+            for status, count in statuses.items():
+                pct = count / len(verified_leads) * 100
+                logger.info(f"   {status}: {count:,} ({pct:.1f}%)")
+            
+            # Filter to allowed statuses
+            allowed = config['verification']['allowed_statuses']
+            valid_leads = [l for l in verified_leads if l['email_status'] in allowed]
+            logger.info(f"   Valid for export: {len(valid_leads):,}")
+        else:
+            logger.info("")
+            logger.info("⏭️  Email verification skipped")
+            valid_leads = unique_leads
+        
+        # SEGMENTATION PHASE
+        logger.info("")
+        logger.info("📊 Segmenting leads...")
+        segmented_leads = segmenter.segment(valid_leads)
+        
+        # Count by tier
+        tiers = {}
+        for lead in segmented_leads:
+            tier = lead.get('tier', 'unknown')
+            tiers[tier] = tiers.get(tier, 0) + 1
+        
+        logger.info("✅ Segmentation complete:")
+        for tier, count in sorted(tiers.items()):
+            logger.info(f"   {tier}: {count:,} leads")
+        
+        # EXPORT PHASE
+        logger.info("")
+        logger.info("💾 Exporting results...")
+        
+        # Export to CSV
+        csv_exporter = CSVExporter(config)
+        csv_path = csv_exporter.export(segmented_leads)
+        logger.info(f"✅ CSV exported: {csv_path}")
+        
+        # Export to Google Sheets (if enabled)
+        if config['export']['google_sheets']['enabled']:
+            try:
+                sheets_exporter = GoogleSheetsExporter(config)
+                sheets_exporter.append_leads(segmented_leads)
+                logger.info("✅ Google Sheets updated")
+            except Exception as e:
+                logger.error(f"❌ Google Sheets export failed: {e}")
+        else:
+            logger.info("⏭️  Google Sheets export disabled")
+        
+        # COMPLETION
+        runtime = datetime.now() - start_time
+        logger.info("")
+        logger.info("=" * 60)
+        logger.info("✅ JOB COMPLETED SUCCESSFULLY")
+        logger.info("=" * 60)
+        logger.info(f"Runtime: {runtime}")
+        
+        # Build stats for notification
+        stats = {
+            'total_scraped': len(all_leads),
+            'duplicates_removed': duplicates,
+            'valid_emails': len(valid_leads),
+            'validity_rate': len(valid_leads) / len(unique_leads) * 100 if unique_leads else 0,
+            'runtime': str(runtime).split('.')[0],  # Remove microseconds
+            'csv_path': csv_path,
+            'tier_breakdown': tiers
+        }
+        
+        # Send notification
+        if config['notifications']['email']['enabled'] or config['notifications']['slack']['enabled']:
+            logger.info("")
+            logger.info("📬 Sending notifications...")
+            send_summary(config, stats, logger)
+        
+        return 0
+        
+    except Exception as e:
+        logger.error("")
+        logger.error("=" * 60)
+        logger.error("❌ FATAL ERROR")
+        logger.error("=" * 60)
+        logger.error(f"Error: {str(e)}", exc_info=True)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+# ============================================================================
+# FILE: run_scraper.sh
+# ============================================================================
+# Shell script to run the scraper
+# Make executable with: chmod +x run_scraper.sh
+
+#!/bin/bash
+set -e
+
+echo "=========================================="
+echo "Lead Generation Bot - Starting"
+echo "Time: $(date)"
+echo "=========================================="
+echo ""
+
+# Change to script directory
+cd "$(dirname "$0")"
+
+# Activate virtual environment (if using one)
+# Uncomment if you're using venv:
+# source venv/bin/activate
+
+# Load environment variables
+if [ -f .env ]; then
+    export $(cat .env | grep -v '^#' | xargs)
+fi
+
+# Create necessary directories
+mkdir -p data output logs
+
+# Run the scraper
+python3 src/main.py
+
+# Capture exit code
+EXIT_CODE=$?
+
+echo ""
+echo "=========================================="
+if [ $EXIT_CODE -eq 0 ]; then
+    echo "✅ Job completed successfully"
+else
+    echo "❌ Job failed with exit code $EXIT_CODE"
+fi
+echo "=========================================="
+
+exit $EXIT_CODE
+
+# ============================================================================
+# FILE: Dockerfile
+# ============================================================================
+# Docker container configuration
+
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Playwright browsers (if using)
+RUN playwright install chromium
+RUN playwright install-deps
+
+# Copy application code
+COPY . .
+
+# Create necessary directories
+RUN mkdir -p data output logs
+
+# Make run script executable
+RUN chmod +x run_scraper.sh
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+
+# Default command
+CMD ["./run_scraper.sh"]
+
+# ============================================================================
+# FILE: .dockerignore
+# ============================================================================
+# Files to exclude from Docker build
+
+.env
+.git
+.gitignore
+*.pyc
+__pycache__
+*.db
+*.log
+output/*
+logs/*
+data/*
+venv/
+.venv/
+*.md
+.DS_Store
+
+# ============================================================================
+# FILE: .gitignore
+# ============================================================================
+# Git ignore file
+
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Data and output
+data/*.db
+output/*.csv
+logs/*.log
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials
+credentials.json
+*.pem
+*.key
+
+# ============================================================================
+# FILE: README.md
+# ============================================================================
+# Project documentation
+
+# Lead Generation Bot
+
+Automated, serverless lead generation system for B2B prospecting.
+
+## Features
+
+- 🤖 **Fully Automated**: Runs on schedule (weekly via cron)
+- 📧 **Email Verification**: Built-in verification (basic + API support)
+- 🎯 **Smart Segmentation**: Tier-based classification (500+, 100-499, 50-99 units)
+- 💾 **Dual Export**: CSV files + Google Sheets integration
+- 🔄 **Deduplication**: SQLite-based duplicate detection
+- 📬 **Notifications**: Email & Slack summaries
+- 🚀 **Serverless Ready**: Deploy to Railway, Render, DigitalOcean, or Cloud Run
+
+## Quick Start
+
+### 1. Installation
+
+```bash
+# Clone repository
+git clone <your-repo-url>
+cd lead-gen-bot
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install Playwright (if scraping JS-heavy sites)
+playwright install chromium
+```
+
+### 2. Configuration
+
+```bash
+# Copy environment template
+cp .env.example .env
+
+# Edit .env with your credentials
+nano .env
+
+# Edit config.yaml
+nano config.yaml
+```
+
+**Important Settings:**
+
+- `weekly_target`: Number of leads to scrape per run
+- `industries`: Target industries
+- `states`: Target US states
+- `verification.enabled`: Turn email verification on/off
+
+### 3. Google Sheets Setup (Optional)
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project
+3. Enable Google Sheets API
+4. Create Service Account credentials
+5. Download JSON key as `credentials.json`
+6. Share your Google Sheet with the service account email
+7. Copy the Sheet ID from URL and add to `config.yaml`
+
+### 4. Run Manually (Test)
+
+```bash
+# Make script executable
+chmod +x run_scraper.sh
+
+# Run manually
+./run_scraper.sh
+
+# Or run Python directly
+python src/main.py
+```
+
+### 5. Schedule with Cron
+
+```bash
+# Edit crontab
+crontab -e
+
+# Add this line to run every Monday at 2 AM:
+0 2 * * 1 cd /path/to/lead-gen-bot && ./run_scraper.sh >> /var/log/lead-gen.log 2>&1
+```
+
+## Deployment Options
+
+### Option A: Railway
+
+```bash
+# Install Railway CLI
+npm install -g @railway/cli
+
+# Login and deploy
+railway login
+railway init
+railway up
+
+# Add cron job in Railway dashboard
+# Schedule: 0 2 * * 1
+# Command: python src/main.py
+```
+
+### Option B: DigitalOcean Droplet
+
+```bash
+# SSH into droplet
+ssh root@your-droplet-ip
+
+# Clone and setup
+git clone <your-repo-url>
+cd lead-gen-bot
+pip install -r requirements.txt
+
+# Setup cron
+crontab -e
+# Add: 0 2 * * 1 cd /root/lead-gen-bot && ./run_scraper.sh
+```
+
+### Option C: Docker
+
+```bash
+# Build image
+docker build -t lead-gen-bot .
+
+# Run manually
+docker run --env-file .env lead-gen-bot
+
+# Or use docker-compose (create docker-compose.yml)
+docker-compose up
+```
+
+## Project Structure
+
+```
+lead-gen-bot/
+├── config.yaml              # Main configuration
+├── .env                     # Secrets (not committed)
+├── requirements.txt         # Python dependencies
+├── Dockerfile              # Container definition
+├── run_scraper.sh          # Entry point script
+│
+├── src/
+│   ├── main.py             # Orchestrator
+│   ├── config.py           # Config loader
+│   │
+│   ├── scrapers/           # Scraping modules
+│   │   ├── base_scraper.py
+│   │   ├── google_maps.py
+│   │   └── directory_scraper.py
+│   │
+│   ├── verification/       # Email verification
+│   │   └── email_verifier.py
+│   │
+│   ├── processing/         # Data processing
+│   │   ├── deduplicator.py
+│   │   └── segmenter.py
+│   │
+│   ├── export/             # Export modules
+│   │   ├── csv_exporter.py
+│   │   └── sheets_exporter.py
+│   │
+│   └── utils/              # Utilities
+│       ├── logger.py
+│       └── notifier.py
+│
+├── data/                   # SQLite database
+├── output/                 # CSV exports
+└── logs/                   # Log files
+```
+
+## Configuration Guide
+
+### config.yaml
+
+```yaml
+scraping:
+  weekly_target: 75000      # Target leads per run
+  industries:               # Industries to target
+    - property_management
+    - gyms
+  states:                   # US states
+    - IL
+    - TX
+  job_titles:               # Target titles
+    - property manager
+    - regional manager
+
+verification:
+  enabled: true             # Enable email verification
+  mode: basic               # Options: basic, api
+
+export:
+  csv:
+    enabled: true
+  google_sheets:
+    enabled: false          # Enable when ready
+```
+
+### .env
+
+```bash
+# Google Sheets
+GOOGLE_SHEETS_CREDENTIALS_JSON=./credentials.json
+
+# Email Verification APIs (optional)
+NEVERBOUNCE_API_KEY=your_key
+ZEROBOUNCE_API_KEY=your_key
+
+# SMTP Notifications
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+```
+
+## Usage
+
+### Manual Run
+
+```bash
+python src/main.py
+```
+
+### Check Logs
+
+```bash
+# View latest log
+tail -f logs/scraper_$(date +%Y_%m_%d).log
+
+# View all logs
+ls -lh logs/
+```
+
+### Check Output
+
+```bash
+# View CSV exports
+ls -lh output/
+
+# Open latest CSV
+cat output/btb_leads_*.csv | head -20
+```
+
+## Scaling
+
+### Increase Weekly Target
+
+Edit `config.yaml`:
+```yaml
+scraping:
+  weekly_target: 150000  # Increase from 75k to 150k
+```
+
+### Add More States
+
+```yaml
+scraping:
+  states:
+    - IL
+    - TX
+    - FL
+    - CA
+    - NY
+    - PA
+    # Add more states
+```
+
+### Add More Industries
+
+```yaml
+scraping:
+  industries:
+    - property_management
+    - gyms
+    - hoa_management
+    - dental_practices
+    - medical_clinics
+```
+
+## Troubleshooting
+
+### No leads scraped
+
+- Check log files in `logs/` directory
+- Verify internet connection and proxy settings
+- Test scrapers individually
+
+### Email verification fails
+
+- Check API keys in `.env`
+- Try switching to `mode: basic` in config
+- Check DNS resolver settings
+
+### Google Sheets export fails
+
+- Verify `credentials.json` exists
+- Check Sheet ID in `config.yaml`
+- Ensure service account has access to sheet
+
+### Rate limiting issues
+
+- Add delays between requests
+- Enable proxy rotation
+- Reduce `concurrency` in config
+
+## Cost Estimate
+
+| Item | Monthly Cost |
+|------|--------------|
+| VPS Hosting (Railway/DO) | $6-20 |
+| Proxies (optional) | $0-300 |
+| Email API (optional) | $0-300 |
+| **Total** | **$6-620** |
+
+## Legal Compliance
+
+⚠️ **Important**: This tool is for educational purposes. Ensure compliance with:
+
+- Website Terms of Service
+- GDPR (if targeting EU)
+- CAN-SPAM Act (US email regulations)
+- CCPA (California privacy law)
+
+Always:
+- Respect robots.txt
+- Use rate limiting
+- Obtain proper consent for email outreach
+- Include unsubscribe links in cold emails
+
+## Support
+
+For issues or questions:
+- Check logs in `logs/` directory
+- Review configuration in `config.yaml`
+- Test with small `weekly_target` first
+
+## License
+
+MIT License - See LICENSE file
+
+## Next Steps
+
+1. ✅ Set up environment and install dependencies
+2. ✅ Configure `config.yaml` and `.env`
+3. ✅ Run test with `weekly_target: 1000`
+4. ✅ Review output in `output/` directory
+5. ✅ Deploy to hosting platform
+6. ✅ Schedule weekly runs
+
+---
+
+**Built with ❤️ for scalable B2B lead generation**

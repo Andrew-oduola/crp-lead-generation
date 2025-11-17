@@ -1,0 +1,1513 @@
+[
+    [
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "TBLA Catering & Cafe",
+            "name_for_emails": "Tbla Catering And Cafe",
+            "place_id": "ChIJddiVvzTGwoARTfdDhsWSJhA",
+            "google_id": "0x80c2c634bf95d875:0x102692c58643f74d",
+            "kgmid": "/g/1s04czrbc",
+            "full_address": "765 Santee St, Los Angeles, CA 90014",
+            "borough": "Fashion District",
+            "street": "765 Santee St",
+            "postal_code": "90014",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.041813,
+            "longitude": -118.2513548,
+            "h3": "8929a1d75bbffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.tblacaters.com/",
+            "phone": "+1 213-623-1013",
+            "type": "Caterer",
+            "logo": "https://lh3.googleusercontent.com/-XqEmfC7nMj4/AAAAAAAAAAI/AAAAAAAAAAA/dz1_bXj2Alw/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Snug counter-serve cafe & caterer offering creative sandwiches, salads & pastas, plus breakfast.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "Caterer",
+            "subtypes": "Caterer, Delivery Restaurant, Restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.5,
+            "reviews": 20,
+            "photos_count": 359,
+            "cid": "1163778930780665677",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJddiVvzTGwoARTfdDhsWSJhA&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "1163778930780665677",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwSyq-9agO-TNx_PZ04eG7adVG0mMWo1fuTVLB61jBsZrP0QAr2_C5xjC-d3A3SKomDjb0felYOLXrR0Mz98ayKnVEvY50VoSzPGl_Zk-mUOKiFJCfleArrLpTBYqB16Bo34aXo=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwSyq-9agO-TNx_PZ04eG7adVG0mMWo1fuTVLB61jBsZrP0QAr2_C5xjC-d3A3SKomDjb0felYOLXrR0Mz98ayKnVEvY50VoSzPGl_Zk-mUOKiFJCfleArrLpTBYqB16Bo34aXo=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "Closed",
+                "Monday": "8AM-3PM",
+                "Tuesday": "8AM-3PM",
+                "Wednesday": "8AM-3PM",
+                "Thursday": "8AM-3PM",
+                "Friday": "8AM-3PM",
+                "Saturday": "8AM-3PM"
+            },
+            "working_hours_csv_compatible": "Sunday,|Monday,8AM,3PM|Tuesday,8AM,3PM|Wednesday,8AM,3PM|Thursday,8AM,3PM|Friday,8AM,3PM|Saturday,8AM,3PM",
+            "working_hours_old_format": "Sunday:Closed|Monday:8AM-3PM|Tuesday:8AM-3PM|Wednesday:8AM-3PM|Thursday:8AM-3PM|Friday:8AM-3PM|Saturday:8AM-3PM",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Delivery": true,
+                    "Takeout": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                }
+            },
+            "range": null,
+            "prices": null,
+            "reviews_per_score": {
+                "1": 0,
+                "2": 0,
+                "3": 4,
+                "4": 2,
+                "5": 14
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "111980411639197373339",
+            "verified": true,
+            "owner_title": "TBLA Catering & Cafe",
+            "owner_link": "https://www.google.com/maps/contrib/111980411639197373339",
+            "location_link": "https://www.google.com/maps/place/TBLA+Catering+%26+Cafe/@34.041813,-118.2513548,14z/data=!4m8!1m2!2m1!1sTBLA+Catering+%26+Cafe!3m4!1s0x80c2c634bf95d875:0x102692c58643f74d!8m2!3d34.041813!4d-118.2513548",
+            "location_reviews_link": "https://www.google.com/maps/place/TBLA+Catering+%26+Cafe/@34.041813,-118.2513548,13.99z/data=!4m16!1m7!3m6!1s0x80c2c634bf95d875:0x102692c58643f74d!2sTBLA+Catering+%26+Cafe!8m2!3d34.041813!4d-118.2513548!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c634bf95d875:0x102692c58643f74d!8m2!3d34.041813!4d-118.2513548!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Maccheroni Republic",
+            "name_for_emails": "Maccheroni Republic",
+            "place_id": "ChIJvVvovUvGwoARYrOMSp23rpQ",
+            "google_id": "0x80c2c64bbde85bbd:0x94aeb79d4a8cb362",
+            "kgmid": "/g/1232frw5j",
+            "full_address": "332 S Broadway, Los Angeles, CA 90013",
+            "borough": "Historic Core",
+            "street": "332 S Broadway",
+            "postal_code": "90013",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0500306,
+            "longitude": -118.2485361,
+            "h3": "8929a1d753bffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.maccheronirepublic.com/",
+            "phone": "+1 213-346-9725",
+            "type": "Italian restaurant",
+            "logo": "https://lh3.googleusercontent.com/-1k_XTGtGNpA/AAAAAAAAAAI/AAAAAAAAAAA/cyP_bkVKa0c/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Handmade pastas star at this homey Italian spot with a covered patio & a BYO wine policy.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Italian restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.6,
+            "reviews": 2978,
+            "photos_count": 3676,
+            "cid": "10713702449749472098",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJvVvovUvGwoARYrOMSp23rpQ&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-7733041623960079518",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSx49cdE6BdQGb5w1BIa-71RHY5wNNBRELlyStcPz-fhD4V_LceMMhbS7vRL9loxSgJxhTpX-EzY6NncMuVWVRGunkQBxxFxbMypjL3OGQisAMeG728yTw6VSCNNUkLvfCubBNDa=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSx49cdE6BdQGb5w1BIa-71RHY5wNNBRELlyStcPz-fhD4V_LceMMhbS7vRL9loxSgJxhTpX-EzY6NncMuVWVRGunkQBxxFxbMypjL3OGQisAMeG728yTw6VSCNNUkLvfCubBNDa=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "11AM-9:30PM",
+                "Monday": "11AM-2PM",
+                "Tuesday": "11AM-2PM",
+                "Wednesday": "11AM-2PM",
+                "Thursday": "11AM-2PM",
+                "Friday": "11AM-9:30PM",
+                "Saturday": "11AM-9:30PM"
+            },
+            "working_hours_csv_compatible": "Sunday,11AM,9:30PM|Monday,11AM,2PM|Tuesday,11AM,2PM|Wednesday,11AM,2PM|Thursday,11AM,2PM|Friday,11AM,9:30PM|Saturday,11AM,9:30PM",
+            "working_hours_old_format": "Sunday:11AM-9:30PM|Monday:11AM-2PM|Tuesday:11AM-2PM|Wednesday:11AM-2PM|Thursday:11AM-2PM|Friday:11AM-9:30PM|Saturday:11AM-9:30PM",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Delivery": true,
+                    "Onsite services": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true,
+                    "Great cocktails": true,
+                    "Great coffee": true,
+                    "Great dessert": true,
+                    "Great wine list": true,
+                    "Serves local specialty": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Cocktails": true,
+                    "Coffee": true,
+                    "Comfort food": true,
+                    "Organic dishes": true,
+                    "Small plates": true,
+                    "Vegan options": true,
+                    "Vegetarian options": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Brunch": true,
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Dessert": true,
+                    "Seating": true,
+                    "Table service": true
+                },
+                "Amenities": {
+                    "Gender-neutral restroom": true,
+                    "Restroom": true
+                },
+                "Atmosphere": {
+                    "Casual": true,
+                    "Cozy": true,
+                    "Romantic": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "Family-friendly": true,
+                    "Groups": true,
+                    "Tourists": true
+                },
+                "Planning": {
+                    "Usually a wait": true,
+                    "Accepts reservations": false
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Children": {
+                    "Good for kids": true,
+                    "High chairs": true
+                },
+                "Parking": {
+                    "Paid parking garage": true,
+                    "Paid parking lot": true,
+                    "Paid street parking": true,
+                    "Parking": true
+                },
+                "Pets": {
+                    "Dogs allowed": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 72,
+                "2": 49,
+                "3": 116,
+                "4": 507,
+                "5": 2234
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "102651283129070572591",
+            "verified": true,
+            "owner_title": "Maccheroni Republic",
+            "owner_link": "https://www.google.com/maps/contrib/102651283129070572591",
+            "location_link": "https://www.google.com/maps/place/Maccheroni+Republic/@34.0500306,-118.2485361,14z/data=!4m8!1m2!2m1!1sMaccheroni+Republic!3m4!1s0x80c2c64bbde85bbd:0x94aeb79d4a8cb362!8m2!3d34.0500306!4d-118.2485361",
+            "location_reviews_link": "https://www.google.com/maps/place/Maccheroni+Republic/@34.0500306,-118.2485361,13.99z/data=!4m16!1m7!3m6!1s0x80c2c64bbde85bbd:0x94aeb79d4a8cb362!2sMaccheroni+Republic!8m2!3d34.0500306!4d-118.2485361!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c64bbde85bbd:0x94aeb79d4a8cb362!8m2!3d34.0500306!4d-118.2485361!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Broad Street Oyster Company",
+            "name_for_emails": "Broad Street Oyster Company",
+            "place_id": "ChIJA6M_-57HwoAR7WCXivxedIg",
+            "google_id": "0x80c2c79efb3fa303:0x88745efc8a9760ed",
+            "kgmid": "/g/11t13vjn65",
+            "full_address": "317 S Broadway, Los Angeles, CA 90013",
+            "borough": "Historic Core",
+            "street": "317 S Broadway",
+            "postal_code": "90013",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.051052,
+            "longitude": -118.2493274,
+            "h3": "8929a1d752bffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.broadstreetoyster.com/",
+            "phone": null,
+            "type": "Seafood restaurant",
+            "logo": "https://lh5.googleusercontent.com/-zm0esYn9xUM/AAAAAAAAAAI/AAAAAAAAAAA/IsNMJ0lwCpM/s44-p-k-no-ns-nd/photo.jpg",
+            "description": null,
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Seafood restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 3.9,
+            "reviews": 141,
+            "photos_count": 271,
+            "cid": "9832588325206581485",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJA6M_-57HwoAR7WCXivxedIg&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-8614155748502970131",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSz7Hbt-Rjrt7qFUkxc-Y7_qRjGMuJaFzEVck-Xgudiwk47__sSpXkFBCn7gqcQzRnEBk_pUFEk_9KzVIEeNHGrUMmeiQ8RoY2NUYO34-b_KD7ffL-2nGpYxWfQdWU1nD4OdzVLb=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSz7Hbt-Rjrt7qFUkxc-Y7_qRjGMuJaFzEVck-Xgudiwk47__sSpXkFBCn7gqcQzRnEBk_pUFEk_9KzVIEeNHGrUMmeiQ8RoY2NUYO34-b_KD7ffL-2nGpYxWfQdWU1nD4OdzVLb=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "11AM-9PM",
+                "Monday": "11AM-9PM",
+                "Tuesday": "11AM-9PM",
+                "Wednesday": "11AM-9PM",
+                "Thursday": "11AM-9PM",
+                "Friday": "11AM-9PM",
+                "Saturday": "11AM-9PM"
+            },
+            "working_hours_csv_compatible": "Sunday,11AM,9PM|Monday,11AM,9PM|Tuesday,11AM,9PM|Wednesday,11AM,9PM|Thursday,11AM,9PM|Friday,11AM,9PM|Saturday,11AM,9PM",
+            "working_hours_old_format": "Sunday:11AM-9PM|Monday:11AM-9PM|Tuesday:11AM-9PM|Wednesday:11AM-9PM|Thursday:11AM-9PM|Friday:11AM-9PM|Saturday:11AM-9PM",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Comfort food": true,
+                    "Quick bite": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Lunch": true,
+                    "Dinner": true
+                },
+                "Atmosphere": {
+                    "Casual": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "Locals": true,
+                    "Tourists": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Parking": {
+                    "Paid parking garage": true,
+                    "Paid parking lot": true,
+                    "Paid street parking": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 17,
+                "2": 11,
+                "3": 17,
+                "4": 25,
+                "5": 71
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "100195313433338387495",
+            "verified": true,
+            "owner_title": "Broad Street Oyster Company",
+            "owner_link": "https://www.google.com/maps/contrib/100195313433338387495",
+            "location_link": "https://www.google.com/maps/place/Broad+Street+Oyster+Company/@34.051052,-118.2493274,14z/data=!4m8!1m2!2m1!1sBroad+Street+Oyster+Company!3m4!1s0x80c2c79efb3fa303:0x88745efc8a9760ed!8m2!3d34.051052!4d-118.2493274",
+            "location_reviews_link": "https://www.google.com/maps/place/Broad+Street+Oyster+Company/@34.051052,-118.2493274,13.99z/data=!4m16!1m7!3m6!1s0x80c2c79efb3fa303:0x88745efc8a9760ed!2sBroad+Street+Oyster+Company!8m2!3d34.051052!4d-118.2493274!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c79efb3fa303:0x88745efc8a9760ed!8m2!3d34.051052!4d-118.2493274!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Mendocino Farms",
+            "name_for_emails": "Mendocino Farms",
+            "place_id": "ChIJ2eB550zGwoAR4mOy-KJIj84",
+            "google_id": "0x80c2c64ce779e0d9:0xce8f48a2f8b263e2",
+            "kgmid": "/g/1tfmnnnm",
+            "full_address": "300 S Grand Ave, Los Angeles, CA 90071",
+            "borough": "Downtown Los Angeles",
+            "street": "300 S Grand Ave",
+            "postal_code": "90071",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0526991,
+            "longitude": -118.25069269999999,
+            "h3": "8929a1d752fffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "https://www.mendocinofarms.com/locations/300-Grand",
+            "phone": "+1 213-620-1114",
+            "type": "Sandwich shop",
+            "logo": "https://lh3.googleusercontent.com/-Gn0ndM-pp-w/AAAAAAAAAAI/AAAAAAAAAAA/pVfeClJ4TdE/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Creative gourmet sandwiches, soups & salads, made with local & seasonal ingredients.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Sandwich shop, Caterer, Restaurant, Salad shop",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.5,
+            "reviews": 168,
+            "photos_count": 336,
+            "cid": "14884195158277120994",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJ2eB550zGwoAR4mOy-KJIj84&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-3562548915432430622",
+            "photo": "https://lh3.googleusercontent.com/p/AF1QipOayGDk1pCmMfGYLpSnRYmQ0dac3B4hSl94POaL=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/p/AF1QipOayGDk1pCmMfGYLpSnRYmQ0dac3B4hSl94POaL=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "Closed",
+                "Monday": "10AM-3PM",
+                "Tuesday": "10AM-3PM",
+                "Wednesday": "10AM-3PM",
+                "Thursday": "10AM-3PM",
+                "Friday": "10AM-3PM",
+                "Saturday": "Closed"
+            },
+            "working_hours_csv_compatible": "Sunday,|Monday,10AM,3PM|Tuesday,10AM,3PM|Wednesday,10AM,3PM|Thursday,10AM,3PM|Friday,10AM,3PM|Saturday,",
+            "working_hours_old_format": "Sunday:Closed|Monday:10AM-3PM|Tuesday:10AM-3PM|Wednesday:10AM-3PM|Thursday:10AM-3PM|Friday:10AM-3PM|Saturday:Closed",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Comfort food": true,
+                    "Healthy options": true,
+                    "Quick bite": true,
+                    "Vegan options": true,
+                    "Vegetarian options": true
+                },
+                "Dining options": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Catering": true,
+                    "Dessert": true,
+                    "Seating": true,
+                    "Table service": false
+                },
+                "Amenities": {
+                    "Wi-Fi": true,
+                    "Restroom": false
+                },
+                "Atmosphere": {
+                    "Casual": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "Groups": true,
+                    "LGBTQ+ friendly": true,
+                    "Tourists": true,
+                    "Transgender safespace": true
+                },
+                "Planning": {
+                    "Usually a wait": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Children": {
+                    "Good for kids": true,
+                    "High chairs": true,
+                    "Kids' menu": true
+                },
+                "Other": {
+                    "LGBTQ+ friendly": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 4,
+                "2": 3,
+                "3": 14,
+                "4": 36,
+                "5": 111
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "101670941696572923447",
+            "verified": true,
+            "owner_title": "Mendocino Farms",
+            "owner_link": "https://www.google.com/maps/contrib/101670941696572923447",
+            "location_link": "https://www.google.com/maps/place/Mendocino+Farms/@34.0526991,-118.25069269999999,14z/data=!4m8!1m2!2m1!1sMendocino+Farms!3m4!1s0x80c2c64ce779e0d9:0xce8f48a2f8b263e2!8m2!3d34.0526991!4d-118.25069269999999",
+            "location_reviews_link": "https://www.google.com/maps/place/Mendocino+Farms/@34.0526991,-118.25069269999999,13.99z/data=!4m16!1m7!3m6!1s0x80c2c64ce779e0d9:0xce8f48a2f8b263e2!2sMendocino+Farms!8m2!3d34.0526991!4d-118.25069269999999!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c64ce779e0d9:0xce8f48a2f8b263e2!8m2!3d34.0526991!4d-118.25069269999999!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "San Laurel",
+            "name_for_emails": "San Laurel",
+            "place_id": "ChIJ56US5_HHwoARQNCokuNlpWw",
+            "google_id": "0x80c2c7f1e712a5e7:0x6ca565e392a8d040",
+            "kgmid": "/g/11t467d3s2",
+            "full_address": "100 S Grand Ave, Los Angeles, CA 90012",
+            "borough": "Downtown Los Angeles",
+            "street": "100 S Grand Ave",
+            "postal_code": "90012",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0553123,
+            "longitude": -118.2486424,
+            "h3": "8929a1d7193ffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "https://www.sanlaurel.com/",
+            "phone": "+1 213-349-8585",
+            "type": "Spanish restaurant",
+            "logo": "https://lh4.googleusercontent.com/-J39T6FLrUl0/AAAAAAAAAAI/AAAAAAAAAAA/ehddA0fmKPw/s44-p-k-no-ns-nd/photo.jpg",
+            "description": null,
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Spanish restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.4,
+            "reviews": 281,
+            "photos_count": 1190,
+            "cid": "7828775555345993792",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJ56US5_HHwoARQNCokuNlpWw&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "7828775555345993792",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzDn5WC-B5jBhIlN82gQiF6fZgeaDRbpVq8N41JXsxZCxRd5YqHNRglVjwiYq0WoT23WNngq9vY1c45hljFPmPtRevS1WmQB8TA3S5-pdJ0XyCkheGW0shtYlg-rZGLAX2lEz5ggg=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzDn5WC-B5jBhIlN82gQiF6fZgeaDRbpVq8N41JXsxZCxRd5YqHNRglVjwiYq0WoT23WNngq9vY1c45hljFPmPtRevS1WmQB8TA3S5-pdJ0XyCkheGW0shtYlg-rZGLAX2lEz5ggg=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "6:30-10:30AM",
+                "Monday": "6:30-10:30AM",
+                "Tuesday": "6:30-10:30AM",
+                "Wednesday": "6:30-10:30AM",
+                "Thursday": "6:30-10:30AM",
+                "Friday": "6:30-10:30AM",
+                "Saturday": "6:30-10:30AM"
+            },
+            "working_hours_csv_compatible": "Sunday,6:30,10:30AM|Monday,6:30,10:30AM|Tuesday,6:30,10:30AM|Wednesday,6:30,10:30AM|Thursday,6:30,10:30AM|Friday,6:30,10:30AM|Saturday,6:30,10:30AM",
+            "working_hours_old_format": "Sunday:6:30-10:30AM|Monday:6:30-10:30AM|Tuesday:6:30-10:30AM|Wednesday:6:30-10:30AM|Thursday:6:30-10:30AM|Friday:6:30-10:30AM|Saturday:6:30-10:30AM",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Dine-in": true,
+                    "Delivery": false,
+                    "Takeout": false
+                },
+                "Highlights": {
+                    "Great cocktails": true,
+                    "Great coffee": true,
+                    "Great dessert": true,
+                    "Great wine list": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Cocktails": true,
+                    "Coffee": true,
+                    "Hard liquor": true,
+                    "Small plates": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Breakfast": true,
+                    "Brunch": true,
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Dessert": true,
+                    "Seating": true,
+                    "Table service": true
+                },
+                "Amenities": {
+                    "Bar onsite": true,
+                    "Restroom": true
+                },
+                "Atmosphere": {
+                    "Cozy": true,
+                    "Romantic": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "Family-friendly": true,
+                    "Groups": true,
+                    "LGBTQ+ friendly": true,
+                    "Tourists": true
+                },
+                "Planning": {
+                    "Dinner reservations recommended": true,
+                    "Accepts reservations": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Children": {
+                    "High chairs": true,
+                    "Kids' menu": true
+                },
+                "Parking": {
+                    "Parking": true,
+                    "Valet parking": true
+                },
+                "Pets": {
+                    "Dogs allowed outside": true
+                },
+                "Other": {
+                    "LGBTQ+ friendly": true
+                }
+            },
+            "range": null,
+            "prices": null,
+            "reviews_per_score": {
+                "1": 12,
+                "2": 13,
+                "3": 20,
+                "4": 34,
+                "5": 202
+            },
+            "reservation_links": [
+                "/url?q=https://www.sevenrooms.com/reservations/sanlaurel/goog&opi=79508299&sa=U&ved=0ahUKEwiopvbihe6QAxV6CBAIHS_wF24Q2ZABCI8BKBA&usg=AOvVaw2KXCT-C9uC3ddfTaLqX3kb",
+                "/url?q=https://www.opentable.com/restaurant/profile/1316356%3Fref%3D1068&opi=79508299&sa=U&ved=0ahUKEwiopvbihe6QAxV6CBAIHS_wF24Q2ZABCJABKBE&usg=AOvVaw2LsYrRR4J4KDkStjbUlGV8",
+                "https://www.google.com/maps/reserve/v/dine/c/QylA6x8UZNA?source=pa&opi=79508299"
+            ],
+            "booking_appointment_link": "https://www.sevenrooms.com/reservations/sanlaurel/goog",
+            "menu_link": null,
+            "order_links": [
+                "https://www.sevenrooms.com/reservations/sanlaurel/goog",
+                "https://www.opentable.com/restaurant/profile/1316356?ref=1068",
+                "https://www.google.com/maps/reserve/v/dine/c/QylA6x8UZNA?source=pa&opi=79508299"
+            ],
+            "owner_id": "108121435164196391561",
+            "verified": true,
+            "owner_title": "San Laurel",
+            "owner_link": "https://www.google.com/maps/contrib/108121435164196391561",
+            "location_link": "https://www.google.com/maps/place/San+Laurel/@34.0553123,-118.2486424,14z/data=!4m8!1m2!2m1!1sSan+Laurel!3m4!1s0x80c2c7f1e712a5e7:0x6ca565e392a8d040!8m2!3d34.0553123!4d-118.2486424",
+            "location_reviews_link": "https://www.google.com/maps/place/San+Laurel/@34.0553123,-118.2486424,13.99z/data=!4m16!1m7!3m6!1s0x80c2c7f1e712a5e7:0x6ca565e392a8d040!2sSan+Laurel!8m2!3d34.0553123!4d-118.2486424!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c7f1e712a5e7:0x6ca565e392a8d040!8m2!3d34.0553123!4d-118.2486424!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Lasita Rotisserie & Natural Wine",
+            "name_for_emails": "Lasita Rotisserie And Natural Wine",
+            "place_id": "ChIJk3enX1rGwoARARB8Q8dTh1I",
+            "google_id": "0x80c2c65a5fa77793:0x528753c7437c1001",
+            "kgmid": "/g/11cmrv2tjs",
+            "full_address": "727 N Broadway #120, Los Angeles, CA 90012",
+            "borough": "Chinatown",
+            "street": "727 N Broadway #120",
+            "postal_code": "90012",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.061472,
+            "longitude": -118.2394817,
+            "h3": "8929a1d71c7ffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.lasita-la.com/",
+            "phone": "+1 213-443-6163",
+            "type": "Restaurant",
+            "logo": "https://lh4.googleusercontent.com/-lk6_7uSNFro/AAAAAAAAAAI/AAAAAAAAAAA/RZkQ0X-j-FE/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Relaxed restaurant/wine bar in Chinatown’s Far East Plaza with Filipino rotisserie & natural wine.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Restaurant, Filipino restaurant, Wine bar",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.6,
+            "reviews": 350,
+            "photos_count": 881,
+            "cid": "5946813948261830657",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJk3enX1rGwoARARB8Q8dTh1I&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "5946813948261830657",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSz5iBXezxfswMngjYsZx-4F8uZC1SUOJqr5bLW2If5Bfwa9SRZ1unx4F5GfJ-gJK_IS6q4tvk1p3gozf18i6tMsdyDFshCQgE3tz34EItf0Pw3kMmb3bZ56ds4xgZeh3h6VLiQbMQ=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSz5iBXezxfswMngjYsZx-4F8uZC1SUOJqr5bLW2If5Bfwa9SRZ1unx4F5GfJ-gJK_IS6q4tvk1p3gozf18i6tMsdyDFshCQgE3tz34EItf0Pw3kMmb3bZ56ds4xgZeh3h6VLiQbMQ=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "10AM-2PM",
+                "Monday": "5:30-10PM",
+                "Tuesday": "5:30-10PM",
+                "Wednesday": "5:30-10PM",
+                "Thursday": "5:30-10PM",
+                "Friday": "5:30-10PM",
+                "Saturday": "10AM-2PM"
+            },
+            "working_hours_csv_compatible": "Sunday,10AM,2PM|Monday,5:30,10PM|Tuesday,5:30,10PM|Wednesday,5:30,10PM|Thursday,5:30,10PM|Friday,5:30,10PM|Saturday,10AM,2PM",
+            "working_hours_old_format": "Sunday:10AM-2PM|Monday:5:30-10PM|Tuesday:5:30-10PM|Wednesday:5:30-10PM|Thursday:5:30-10PM|Friday:5:30-10PM|Saturday:10AM-2PM",
+            "other_hours": [
+                {
+                    "takeout": {
+                        "Sunday": "Closed",
+                        "Monday": "5:30-10 PM",
+                        "Tuesday": "5:30-10 PM",
+                        "Wednesday": "5:30-10 PM",
+                        "Thursday": "5:30-10 PM",
+                        "Friday": "5:30-10 PM",
+                        "Saturday": "5:30-10 PM"
+                    }
+                }
+            ],
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true,
+                    "Great wine list": true
+                },
+                "Popular for": {
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Comfort food": true,
+                    "Healthy options": true,
+                    "Organic dishes": true,
+                    "Small plates": true,
+                    "Vegetarian options": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Dinner": true,
+                    "Catering": true,
+                    "Counter service": true,
+                    "Dessert": true,
+                    "Seating": true,
+                    "Table service": true
+                },
+                "Amenities": {
+                    "Gender-neutral restroom": true,
+                    "Restroom": true
+                },
+                "Atmosphere": {
+                    "Casual": true,
+                    "Cozy": true,
+                    "Lively": true,
+                    "Trending": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "Family-friendly": true,
+                    "Groups": true,
+                    "LGBTQ+ friendly": true,
+                    "Transgender safespace": true
+                },
+                "Planning": {
+                    "Dinner reservations recommended": true,
+                    "Accepts reservations": true,
+                    "Usually a wait": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Parking": {
+                    "Paid parking lot": true,
+                    "Parking": true
+                },
+                "Pets": {
+                    "Dogs allowed outside": true
+                },
+                "Other": {
+                    "LGBTQ+ friendly": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 6,
+                "2": 9,
+                "3": 19,
+                "4": 42,
+                "5": 274
+            },
+            "reservation_links": [
+                "/url?q=https://resy.com/cities/los-angeles-ca/venues/lasita%3Frwg_token%3DACgRB3c-ou_DZQ6NqHW0iM6fx4mgUbMENGSAtK9X2eOdo_Lq8P4Pu4JeTTmhcw1LiGmL6Lcx8RjClCT0wpuDSHwAj8SX38nKcoPhVRtjtdvK3aDBorTUIGU%253D&opi=79508299&sa=U&ved=0ahUKEwiopvbihe6QAxV6CBAIHS_wF24Q2ZABCLYBKBA&usg=AOvVaw3ZPq8eAgjGBTUuSyT9RunZ",
+                "https://www.google.com/maps/reserve/v/dine/c/23CjPlVKP0s?source=pa&opi=79508299"
+            ],
+            "booking_appointment_link": "https://resy.com/cities/los-angeles-ca/venues/lasita?rwg_token=ACgRB3c-ou_DZQ6NqHW0iM6fx4mgUbMENGSAtK9X2eOdo_Lq8P4Pu4JeTTmhcw1LiGmL6Lcx8RjClCT0wpuDSHwAj8SX38nKcoPhVRtjtdvK3aDBorTUIGU%3D",
+            "menu_link": null,
+            "order_links": [
+                "https://resy.com/cities/los-angeles-ca/venues/lasita?rwg_token=ACgRB3c-ou_DZQ6NqHW0iM6fx4mgUbMENGSAtK9X2eOdo_Lq8P4Pu4JeTTmhcw1LiGmL6Lcx8RjClCT0wpuDSHwAj8SX38nKcoPhVRtjtdvK3aDBorTUIGU%3D",
+                "https://www.google.com/maps/reserve/v/dine/c/23CjPlVKP0s?source=pa&opi=79508299"
+            ],
+            "owner_id": "115448368749871036566",
+            "verified": true,
+            "owner_title": "Lasita Rotisserie & Natural Wine",
+            "owner_link": "https://www.google.com/maps/contrib/115448368749871036566",
+            "location_link": "https://www.google.com/maps/place/Lasita+Rotisserie+%26+Natural+Wine/@34.061472,-118.2394817,14z/data=!4m8!1m2!2m1!1sLasita+Rotisserie+%26+Natural+Wine!3m4!1s0x80c2c65a5fa77793:0x528753c7437c1001!8m2!3d34.061472!4d-118.2394817",
+            "location_reviews_link": "https://www.google.com/maps/place/Lasita+Rotisserie+%26+Natural+Wine/@34.061472,-118.2394817,13.99z/data=!4m16!1m7!3m6!1s0x80c2c65a5fa77793:0x528753c7437c1001!2sLasita+Rotisserie+%26+Natural+Wine!8m2!3d34.061472!4d-118.2394817!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c65a5fa77793:0x528753c7437c1001!8m2!3d34.061472!4d-118.2394817!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Yuko Kitchen DTLA",
+            "name_for_emails": "Yuko Kitchen Dtla",
+            "place_id": "ChIJN9e_bUrGwoARsLchBYfOfIU",
+            "google_id": "0x80c2c64a6dbfd737:0x857cce870521b7b0",
+            "kgmid": "/g/11c5qq23v_",
+            "full_address": "101 W 5th St, Los Angeles, CA 90013",
+            "borough": "Historic Core",
+            "street": "101 W 5th St",
+            "postal_code": "90013",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0469661,
+            "longitude": -118.2485418,
+            "h3": "8929a1d7507ffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://yukokitchen.com/",
+            "phone": "+1 213-266-0046",
+            "type": "Japanese restaurant",
+            "logo": "https://lh3.googleusercontent.com/-63rcZy0HyjU/AAAAAAAAAAI/AAAAAAAAAAA/18J0GijNQtA/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Updated Japanese & fusion fare, served with smoothies & teas amid bare wood tables & vibrant murals.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Japanese restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.6,
+            "reviews": 484,
+            "photos_count": 798,
+            "cid": "9618789983458539440",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJN9e_bUrGwoARsLchBYfOfIU&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-8827954090251012176",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw3mdQ1oPuMX7NJWNBJSnX3YbvKIULDxwleMQILH8dEE4lcN1ofC-egUScnNJ2LDzMvsjjiL26Qqu5HQsKSJKZst3lc9yNcMlFhFfVZHdaVz4l2HLdV30_wliA5RSOySv9pRAur=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw3mdQ1oPuMX7NJWNBJSnX3YbvKIULDxwleMQILH8dEE4lcN1ofC-egUScnNJ2LDzMvsjjiL26Qqu5HQsKSJKZst3lc9yNcMlFhFfVZHdaVz4l2HLdV30_wliA5RSOySv9pRAur=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "Closed",
+                "Monday": "11AM-8PM",
+                "Tuesday": "11AM-8PM",
+                "Wednesday": "11AM-8PM",
+                "Thursday": "11AM-8PM",
+                "Friday": "11AM-9PM",
+                "Saturday": "11AM-9PM"
+            },
+            "working_hours_csv_compatible": "Sunday,|Monday,11AM,8PM|Tuesday,11AM,8PM|Wednesday,11AM,8PM|Thursday,11AM,8PM|Friday,11AM,9PM|Saturday,11AM,9PM",
+            "working_hours_old_format": "Sunday:Closed|Monday:11AM-8PM|Tuesday:11AM-8PM|Wednesday:11AM-8PM|Thursday:11AM-8PM|Friday:11AM-9PM|Saturday:11AM-9PM",
+            "other_hours": [
+                {
+                    "happy_hours": {
+                        "Sunday": "Closed",
+                        "Monday": "4-7 PM",
+                        "Tuesday": "4-7 PM",
+                        "Wednesday": "4-7 PM",
+                        "Thursday": "4-7 PM",
+                        "Friday": "4-7 PM",
+                        "Saturday": "4-7 PM"
+                    }
+                },
+                {
+                    "pickup": {
+                        "Sunday": "Closed",
+                        "Monday": "11 AM-8 PM",
+                        "Tuesday": "11 AM-8 PM",
+                        "Wednesday": "11 AM-8 PM",
+                        "Thursday": "11 AM-8 PM",
+                        "Friday": "11 AM-8 PM",
+                        "Saturday": "11 AM-8 PM"
+                    }
+                }
+            ],
+            "business_status": "OPERATIONAL",
+            "about": {
+                "From the business": {
+                    "Identifies as women-owned": true
+                },
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true,
+                    "Great tea selection": true
+                },
+                "Popular for": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Cocktails": true,
+                    "Coffee": true,
+                    "Comfort food": true,
+                    "Happy hour food": true,
+                    "Healthy options": true,
+                    "Quick bite": true,
+                    "Small plates": true,
+                    "Vegan options": true,
+                    "Vegetarian options": true
+                },
+                "Dining options": {
+                    "Lunch": true,
+                    "Dinner": true,
+                    "Catering": true,
+                    "Dessert": true,
+                    "Seating": true
+                },
+                "Amenities": {
+                    "Gender-neutral restroom": true,
+                    "Restroom": true
+                },
+                "Atmosphere": {
+                    "Casual": true,
+                    "Cozy": true,
+                    "Trendy": true
+                },
+                "Crowd": {
+                    "College students": true,
+                    "Family-friendly": true,
+                    "Groups": true,
+                    "LGBTQ+ friendly": true,
+                    "Tourists": true,
+                    "Transgender safespace": true
+                },
+                "Planning": {
+                    "Accepts reservations": false
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Children": {
+                    "Good for kids": true
+                },
+                "Parking": {
+                    "Free street parking": true,
+                    "Paid parking lot": true,
+                    "Paid street parking": true
+                },
+                "Pets": {
+                    "Dogs allowed outside": true
+                },
+                "Other": {
+                    "LGBTQ+ friendly": true,
+                    "Identifies as women-owned": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 20,
+                "2": 10,
+                "3": 18,
+                "4": 61,
+                "5": 375
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "106764149807834701211",
+            "verified": true,
+            "owner_title": "Yuko Kitchen DTLA",
+            "owner_link": "https://www.google.com/maps/contrib/106764149807834701211",
+            "location_link": "https://www.google.com/maps/place/Yuko+Kitchen+DTLA/@34.0469661,-118.2485418,14z/data=!4m8!1m2!2m1!1sYuko+Kitchen+DTLA!3m4!1s0x80c2c64a6dbfd737:0x857cce870521b7b0!8m2!3d34.0469661!4d-118.2485418",
+            "location_reviews_link": "https://www.google.com/maps/place/Yuko+Kitchen+DTLA/@34.0469661,-118.2485418,13.99z/data=!4m16!1m7!3m6!1s0x80c2c64a6dbfd737:0x857cce870521b7b0!2sYuko+Kitchen+DTLA!8m2!3d34.0469661!4d-118.2485418!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c64a6dbfd737:0x857cce870521b7b0!8m2!3d34.0469661!4d-118.2485418!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Redbird",
+            "name_for_emails": "Redbird",
+            "place_id": "ChIJv4yVGknGwoARC_5zwy3zU5M",
+            "google_id": "0x80c2c6491a958cbf:0x9353f32dc373fe0b",
+            "kgmid": "/g/11b6s14n5y",
+            "full_address": "114 E 2nd St, Los Angeles, CA 90012",
+            "borough": "Downtown Los Angeles",
+            "street": "114 E 2nd St",
+            "postal_code": "90012",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.050562,
+            "longitude": -118.24407479999999,
+            "h3": "8929a1d7577ffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.redbird.la/",
+            "phone": "+1 213-788-1191",
+            "type": "New American restaurant",
+            "logo": "https://lh6.googleusercontent.com/-L323wHZgA8c/AAAAAAAAAAI/AAAAAAAAAAA/hyArzbOIiko/s44-p-k-no-ns-nd/photo.jpg",
+            "description": "Innovative New American dishes are paired with creative cocktails in a stylish setting.",
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "New American restaurant",
+            "subtypes": "New American restaurant, Brunch restaurant, Restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.6,
+            "reviews": 1757,
+            "photos_count": 2943,
+            "cid": "10616096124520627723",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJv4yVGknGwoARC_5zwy3zU5M&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-7830647949188923893",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxq930Gsa9mu_0_rxBClraVB0p_HaQCnR1Hieilv2jBsWQgZ6TXqzpQq6JThFFcSdP79lUmdx0LnIpB5wavOwklQ_l5LiAtk4yDWheQJc3zmX0YTlcrKE0ARvMkAcNFKkuFVNVn=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxq930Gsa9mu_0_rxBClraVB0p_HaQCnR1Hieilv2jBsWQgZ6TXqzpQq6JThFFcSdP79lUmdx0LnIpB5wavOwklQ_l5LiAtk4yDWheQJc3zmX0YTlcrKE0ARvMkAcNFKkuFVNVn=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "10AM-2PM",
+                "Monday": "Closed",
+                "Tuesday": "5-10PM",
+                "Wednesday": "5-10PM",
+                "Thursday": "5-10PM",
+                "Friday": "5-10PM",
+                "Saturday": "10AM-2PM"
+            },
+            "working_hours_csv_compatible": "Sunday,10AM,2PM|Monday,|Tuesday,5,10PM|Wednesday,5,10PM|Thursday,5,10PM|Friday,5,10PM|Saturday,10AM,2PM",
+            "working_hours_old_format": "Sunday:10AM-2PM|Monday:Closed|Tuesday:5-10PM|Wednesday:5-10PM|Thursday:5-10PM|Friday:5-10PM|Saturday:10AM-2PM",
+            "other_hours": [
+                {
+                    "dinner": {
+                        "Sunday": "5-9 PM",
+                        "Monday": "Closed",
+                        "Tuesday": "5-10 PM",
+                        "Wednesday": "5-10 PM",
+                        "Thursday": "5-10 PM",
+                        "Friday": "5-10 PM",
+                        "Saturday": "5-10 PM"
+                    }
+                },
+                {
+                    "brunch": {
+                        "Sunday": "10 AM-2 PM",
+                        "Monday": "Closed",
+                        "Tuesday": "Closed",
+                        "Wednesday": "Closed",
+                        "Thursday": "Closed",
+                        "Friday": "Closed",
+                        "Saturday": "10 AM-2 PM"
+                    }
+                },
+                {
+                    "happy_hours": {
+                        "Sunday": "Closed",
+                        "Monday": "Closed",
+                        "Tuesday": "5-7 PM",
+                        "Wednesday": "5-7 PM",
+                        "Thursday": "5-7 PM",
+                        "Friday": "5-7 PM",
+                        "Saturday": "Closed"
+                    }
+                }
+            ],
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Outdoor seating": true,
+                    "Dine-in": true,
+                    "Delivery": false,
+                    "Takeout": false
+                },
+                "Highlights": {
+                    "Fireplace": true,
+                    "Great beer selection": true,
+                    "Great cocktails": true,
+                    "Great coffee": true,
+                    "Great dessert": true,
+                    "Great wine list": true,
+                    "Rooftop seating": true,
+                    "Serves local specialty": true
+                },
+                "Popular for": {
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Cocktails": true,
+                    "Coffee": true,
+                    "Comfort food": true,
+                    "Happy hour drinks": true,
+                    "Happy hour food": true,
+                    "Hard liquor": true,
+                    "Healthy options": true,
+                    "Organic dishes": true,
+                    "Private dining room": true,
+                    "Small plates": true,
+                    "Vegetarian options": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Brunch": true,
+                    "Dinner": true,
+                    "Catering": true,
+                    "Counter service": true,
+                    "Dessert": true,
+                    "Seating": true,
+                    "Table service": true
+                },
+                "Amenities": {
+                    "Bar onsite": true,
+                    "Restroom": true,
+                    "Wi-Fi": true
+                },
+                "Atmosphere": {
+                    "Cozy": true,
+                    "Historic": true,
+                    "Romantic": true,
+                    "Trendy": true,
+                    "Upscale": true
+                },
+                "Crowd": {
+                    "Family-friendly": true,
+                    "Groups": true,
+                    "LGBTQ+ friendly": true,
+                    "Tourists": true,
+                    "Transgender safespace": true
+                },
+                "Planning": {
+                    "Brunch reservations recommended": true,
+                    "Dinner reservations recommended": true,
+                    "Accepts reservations": true,
+                    "Usually a wait": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Children": {
+                    "Good for kids": true,
+                    "High chairs": true
+                },
+                "Parking": {
+                    "Paid parking garage": true,
+                    "Paid street parking": true,
+                    "Valet parking": true
+                },
+                "Pets": {
+                    "Dogs allowed": true
+                },
+                "Other": {
+                    "LGBTQ+ friendly": true
+                }
+            },
+            "range": "$$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 32,
+                "2": 31,
+                "3": 117,
+                "4": 308,
+                "5": 1269
+            },
+            "reservation_links": [
+                "/url?q=http://redbird.la/reservations&opi=79508299&sa=U&ved=0ahUKEwiopvbihe6QAxV6CBAIHS_wF24Q2ZABCP0BKBA&usg=AOvVaw0QOE4lmsUEkxVucCl1DzJL"
+            ],
+            "booking_appointment_link": "http://redbird.la/reservations",
+            "menu_link": null,
+            "order_links": [
+                "http://redbird.la/reservations"
+            ],
+            "owner_id": "100267392513916264883",
+            "verified": true,
+            "owner_title": "Redbird",
+            "owner_link": "https://www.google.com/maps/contrib/100267392513916264883",
+            "location_link": "https://www.google.com/maps/place/Redbird/@34.050562,-118.24407479999999,14z/data=!4m8!1m2!2m1!1sRedbird!3m4!1s0x80c2c6491a958cbf:0x9353f32dc373fe0b!8m2!3d34.050562!4d-118.24407479999999",
+            "location_reviews_link": "https://www.google.com/maps/place/Redbird/@34.050562,-118.24407479999999,13.99z/data=!4m16!1m7!3m6!1s0x80c2c6491a958cbf:0x9353f32dc373fe0b!2sRedbird!8m2!3d34.050562!4d-118.24407479999999!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c6491a958cbf:0x9353f32dc373fe0b!8m2!3d34.050562!4d-118.24407479999999!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Camphor",
+            "name_for_emails": "Camphor",
+            "place_id": "ChIJNW1lfmzHwoARxzp7unjgv-0",
+            "google_id": "0x80c2c76c7e656d35:0xedbfe078ba7b3ac7",
+            "kgmid": "/g/11rm_k34k2",
+            "full_address": "923 E 3rd St Suite 109, Los Angeles, CA 90013",
+            "borough": "Arts District",
+            "street": "923 E 3rd St Suite 109",
+            "postal_code": "90013",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0466391,
+            "longitude": -118.2342018,
+            "h3": "8929a1d7543ffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": "http://www.camphor.la/",
+            "phone": "+1 213-626-8888",
+            "type": "Restaurant",
+            "logo": "https://lh6.googleusercontent.com/-3i1qr8W2bo8/AAAAAAAAAAI/AAAAAAAAAAA/i4uqzYSQPoA/s44-p-k-no-ns-nd/photo.jpg",
+            "description": null,
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "Restaurant",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.4,
+            "reviews": 281,
+            "photos_count": 1075,
+            "cid": "17131658316669991623",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJNW1lfmzHwoARxzp7unjgv-0&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-1315085757039559993",
+            "photo": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw9Vz39Rb0idyVMDV_yYgbEdqf1BRpkenrTzHRJP9Vk5MtoXYAYZCK9KQonUoU21pkTo69ureeuOOTgWPORCFULSai9p-Fq45ZqyfnWGT5s-72ck2mfUg0OTsspgXkCeqXDPswDIA=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw9Vz39Rb0idyVMDV_yYgbEdqf1BRpkenrTzHRJP9Vk5MtoXYAYZCK9KQonUoU21pkTo69ureeuOOTgWPORCFULSai9p-Fq45ZqyfnWGT5s-72ck2mfUg0OTsspgXkCeqXDPswDIA=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "5-10PM",
+                "Monday": "5-10PM",
+                "Tuesday": "Closed",
+                "Wednesday": "Closed",
+                "Thursday": "5-10PM",
+                "Friday": "5-10:30PM",
+                "Saturday": "5-10:30PM"
+            },
+            "working_hours_csv_compatible": "Sunday,5,10PM|Monday,5,10PM|Tuesday,|Wednesday,|Thursday,5,10PM|Friday,5,10:30PM|Saturday,5,10:30PM",
+            "working_hours_old_format": "Sunday:5-10PM|Monday:5-10PM|Tuesday:Closed|Wednesday:Closed|Thursday:5-10PM|Friday:5-10:30PM|Saturday:5-10:30PM",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Great cocktails": true,
+                    "Great dessert": true,
+                    "Great wine list": true
+                },
+                "Popular for": {
+                    "Dinner": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible restroom": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Alcohol": true,
+                    "Beer": true,
+                    "Cocktails": true,
+                    "Coffee": true,
+                    "Hard liquor": true,
+                    "Small plates": true,
+                    "Wine": true
+                },
+                "Dining options": {
+                    "Dinner": true,
+                    "Dessert": true,
+                    "Table service": true
+                },
+                "Amenities": {
+                    "Bar onsite": true,
+                    "Gender-neutral restroom": true,
+                    "Restroom": true,
+                    "Wi-Fi": true
+                },
+                "Atmosphere": {
+                    "Cozy": true,
+                    "Romantic": true,
+                    "Trendy": true,
+                    "Upscale": true
+                },
+                "Crowd": {
+                    "Groups": true,
+                    "Tourists": true
+                },
+                "Planning": {
+                    "Reservations required": true,
+                    "Dinner reservations recommended": true,
+                    "Accepts reservations": true,
+                    "Usually a wait": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                },
+                "Parking": {
+                    "Paid street parking": true,
+                    "Valet parking": true
+                }
+            },
+            "range": "$$",
+            "prices": null,
+            "reviews_per_score": {
+                "1": 14,
+                "2": 18,
+                "3": 20,
+                "4": 24,
+                "5": 205
+            },
+            "reservation_links": [
+                "/url?q=https://resy.com/cities/los-angeles-ca/venues/camphor-la%3Frwg_token%3DACgRB3diAMqG5EAOFnYBqOZHQ6FBkiaAZ-9vqu5DCHCHZE6BwLuo6wGQga4gP9FUlaXYghYZCjS67vyBk6XOVC2ot9SzLOGH_VqKKPLT6_fpDnF9k1rj6-Y%253D&opi=79508299&sa=U&ved=0ahUKEwiopvbihe6QAxV6CBAIHS_wF24Q2ZABCJ4CKA4&usg=AOvVaw0fDFaOVUgawUVEk1RQKT5Q",
+                "https://www.google.com/maps/reserve/v/dine/c/y2Dd9RQBtws?source=pa&opi=79508299"
+            ],
+            "booking_appointment_link": "https://resy.com/cities/los-angeles-ca/venues/camphor-la?rwg_token=ACgRB3diAMqG5EAOFnYBqOZHQ6FBkiaAZ-9vqu5DCHCHZE6BwLuo6wGQga4gP9FUlaXYghYZCjS67vyBk6XOVC2ot9SzLOGH_VqKKPLT6_fpDnF9k1rj6-Y%3D",
+            "menu_link": null,
+            "order_links": [
+                "https://resy.com/cities/los-angeles-ca/venues/camphor-la?rwg_token=ACgRB3diAMqG5EAOFnYBqOZHQ6FBkiaAZ-9vqu5DCHCHZE6BwLuo6wGQga4gP9FUlaXYghYZCjS67vyBk6XOVC2ot9SzLOGH_VqKKPLT6_fpDnF9k1rj6-Y%3D",
+                "https://www.google.com/maps/reserve/v/dine/c/y2Dd9RQBtws?source=pa&opi=79508299"
+            ],
+            "owner_id": "112358974060787076152",
+            "verified": true,
+            "owner_title": "Camphor",
+            "owner_link": "https://www.google.com/maps/contrib/112358974060787076152",
+            "location_link": "https://www.google.com/maps/place/Camphor/@34.0466391,-118.2342018,14z/data=!4m8!1m2!2m1!1sCamphor!3m4!1s0x80c2c76c7e656d35:0xedbfe078ba7b3ac7!8m2!3d34.0466391!4d-118.2342018",
+            "location_reviews_link": "https://www.google.com/maps/place/Camphor/@34.0466391,-118.2342018,13.99z/data=!4m16!1m7!3m6!1s0x80c2c76c7e656d35:0xedbfe078ba7b3ac7!2sCamphor!8m2!3d34.0466391!4d-118.2342018!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c76c7e656d35:0xedbfe078ba7b3ac7!8m2!3d34.0466391!4d-118.2342018!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        },
+        {
+            "query": "resurants companies in Los Angeles, USA",
+            "name": "Lunchstop Hoa",
+            "name_for_emails": "Lunchstop Hoa",
+            "place_id": "ChIJbQ434FHGwoARXZMIYQ56iuI",
+            "google_id": "0x80c2c651e0370e6d:0xe28a7a0e6108935d",
+            "kgmid": "/g/1ttpbkxs",
+            "full_address": "500 W Temple St b96, Los Angeles, CA 90012",
+            "borough": "Little Tokyo",
+            "street": "500 W Temple St b96",
+            "postal_code": "90012",
+            "area_service": false,
+            "country_code": "US",
+            "country": "United States of America",
+            "city": "Los Angeles",
+            "us_state": "California",
+            "state": "California",
+            "plus_code": null,
+            "latitude": 34.0567061,
+            "longitude": -118.246127,
+            "h3": "8929a1d719bffff",
+            "time_zone": "America/Los_Angeles",
+            "popular_times": null,
+            "site": null,
+            "phone": "+1 213-613-1131",
+            "type": "American restaurant",
+            "logo": "https://lh6.googleusercontent.com/-tKVUpXbxbHE/AAAAAAAAAAI/AAAAAAAAAAA/u_mWiKvH1Uc/s44-p-k-no-ns-nd/photo.jpg",
+            "description": null,
+            "typical_time_spent": null,
+            "located_in": null,
+            "located_google_id": null,
+            "category": "restaurants",
+            "subtypes": "American restaurant, Caterer",
+            "posts": null,
+            "reviews_tags": null,
+            "rating": 4.7,
+            "reviews": 3,
+            "photos_count": 21,
+            "cid": "16323994001533866845",
+            "reviews_link": "https://search.google.com/local/reviews?placeid=ChIJbQ434FHGwoARXZMIYQ56iuI&q=*&authuser=0&hl=en&gl=US",
+            "reviews_id": "-2122750072175684771",
+            "photo": "https://lh3.googleusercontent.com/gps-proxy/ALd4DhErli5XEjje1HD5tI2nvaPkVuBbHRmvncI3Nu-19rh7srlbiuef_v9NViNJ13XTQ4ui_z2RkLwzgI_u_dHhHj74kqn2sj4HhI3NDvKJ5EwofYu0Rsg9c7rIXpK4QlT_AEBgetkZkz9KLGv4z-MSc2N0ILmg5wvtxovKSR2TTVZ5L8IM8E_eqCxqpNE1l7x-yxQ44q4=w800-h500-k-no",
+            "street_view": "https://lh3.googleusercontent.com/gps-proxy/ALd4DhErli5XEjje1HD5tI2nvaPkVuBbHRmvncI3Nu-19rh7srlbiuef_v9NViNJ13XTQ4ui_z2RkLwzgI_u_dHhHj74kqn2sj4HhI3NDvKJ5EwofYu0Rsg9c7rIXpK4QlT_AEBgetkZkz9KLGv4z-MSc2N0ILmg5wvtxovKSR2TTVZ5L8IM8E_eqCxqpNE1l7x-yxQ44q4=w1600-h1000-k-no",
+            "working_hours": {
+                "Sunday": "Closed",
+                "Monday": "6:30AM-2:30PM",
+                "Tuesday": "6:30AM-2:30PM",
+                "Wednesday": "6:30AM-2:30PM",
+                "Thursday": "6:30AM-2:30PM",
+                "Friday": "6:30AM-2:30PM",
+                "Saturday": "Closed"
+            },
+            "working_hours_csv_compatible": "Sunday,|Monday,6:30AM,2:30PM|Tuesday,6:30AM,2:30PM|Wednesday,6:30AM,2:30PM|Thursday,6:30AM,2:30PM|Friday,6:30AM,2:30PM|Saturday,",
+            "working_hours_old_format": "Sunday:Closed|Monday:6:30AM-2:30PM|Tuesday:6:30AM-2:30PM|Wednesday:6:30AM-2:30PM|Thursday:6:30AM-2:30PM|Friday:6:30AM-2:30PM|Saturday:Closed",
+            "other_hours": null,
+            "business_status": "OPERATIONAL",
+            "about": {
+                "Service options": {
+                    "Delivery": true,
+                    "Takeout": true,
+                    "Dine-in": true
+                },
+                "Highlights": {
+                    "Fast service": true
+                },
+                "Popular for": {
+                    "Breakfast": true,
+                    "Lunch": true,
+                    "Solo dining": true
+                },
+                "Accessibility": {
+                    "Wheelchair accessible entrance": true,
+                    "Wheelchair accessible parking lot": true,
+                    "Wheelchair accessible seating": true
+                },
+                "Offerings": {
+                    "Coffee": true,
+                    "Comfort food": true,
+                    "Quick bite": true
+                },
+                "Dining options": {
+                    "Breakfast": true,
+                    "Lunch": true
+                },
+                "Atmosphere": {
+                    "Casual": true
+                },
+                "Payments": {
+                    "Credit cards": true,
+                    "Debit cards": true,
+                    "NFC mobile payments": true
+                }
+            },
+            "range": null,
+            "prices": null,
+            "reviews_per_score": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 2
+            },
+            "reservation_links": null,
+            "booking_appointment_link": null,
+            "menu_link": null,
+            "order_links": null,
+            "owner_id": "105583767339339888644",
+            "verified": true,
+            "owner_title": "Lunchstop Hoa",
+            "owner_link": "https://www.google.com/maps/contrib/105583767339339888644",
+            "location_link": "https://www.google.com/maps/place/Lunchstop+Hoa/@34.0567061,-118.246127,14z/data=!4m8!1m2!2m1!1sLunchstop+Hoa!3m4!1s0x80c2c651e0370e6d:0xe28a7a0e6108935d!8m2!3d34.0567061!4d-118.246127",
+            "location_reviews_link": "https://www.google.com/maps/place/Lunchstop+Hoa/@34.0567061,-118.246127,13.99z/data=!4m16!1m7!3m6!1s0x80c2c651e0370e6d:0xe28a7a0e6108935d!2sLunchstop+Hoa!8m2!3d34.0567061!4d-118.246127!16s%2Fg%2F11ckvg1dmb!3m7!1s0x80c2c651e0370e6d:0xe28a7a0e6108935d!8m2!3d34.0567061!4d-118.246127!9m1!1b1!16s%2Fg%2F11ckvg1dmb?entry=ttu"
+        }
+    ]
+]
